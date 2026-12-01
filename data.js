@@ -201,10 +201,10 @@ window.SITE = {
     },
     {
       id: "manipal", lane: "edu", start: 2019.5, end: 2023.5,
-      short: "Manipal · B.Tech ECE", org: "Manipal Institute of Technology", role: "B.Tech, Electronics & Communication · Minor, Embedded Systems",
+      short: "Manipal · BS ECE", org: "Manipal Institute of Technology", role: "BS, Electronics & Communication Engineering · Minor, Embedded Systems",
       dates: "Jul 2019 – Jul 2023", place: "Manipal, India",
       problem: "Build a strong base in electronics and embedded systems.",
-      did: "B.Tech in Electronics & Communication with a minor in embedded systems; thesis on connecting EV chargers to the internet.",
+      did: "BS in Electronics & Communication Engineering with a minor in embedded systems; thesis on connecting EV chargers to the internet.",
       impact: "GPA 3.85 / 4.0, rank 28 of 235 in the department.",
       bullets: [
         "Thesis: IoT integration of EV chargers",
