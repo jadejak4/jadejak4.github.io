@@ -14,9 +14,18 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
 - `script.js`: renders everything from `data.js` (hero trace, stat cards, timeline bars, role panel, gallery lightbox, theme toggle, deep links).
 - `art.js`: inline SVG illustration library (`window.ART`: sar, array, charger, battery, car, robot, pcb, pipeline, dash, target). Themed via CSS classes `.l .t .a .f .afill`.
 - `styles.css`: theme variables and all layout. Dark default, light via `data-theme`.
-- `assets/`: `Krishnapal_Jadeja_Resume.pdf`, `img/` (GalaxEye photos; `fm-*` Formula Manipal photos, `fm-1-team.jpg` has a baked-in "me!" doodle), favicon in root.
+- `assets/`: `Krishnapal_Jadeja_Resume.pdf`, favicon in root, and `img/`:
+  - `galaxeye-1..5`: public GalaxEye/CEO/ideaForge images, each credited and linked.
+  - `astrome-1-gigasat.jpg`: Astrome's own GigaSat render (astrome.co/gigasat) on a navy background, credited to astrome.co.
+  - `statiq-1-charger.jpg`: Krishna's photo of a Statiq charger installed in Gujarat.
+  - `fm-1-team.jpg`: Krishna's team photo (from `assets/My Team.avif`), cropped, with a baked-in amber circle + arrow + "me!" doodle (Caveat font). Krishna is second row from the back, left of centre, in glasses.
+  - `fm-2-car.jpg`, `fm-3-hockenheim.jpg`: Formula Manipal Instagram posts ClEMKrCLFL_ and CjieZlsh1sP (Hockenheimring, FS Germany 2022), credited and linked.
+  - `penn-1-neurality.mp4` (5 s loop), `penn-2-robot-surface.jpg`, `penn-3-robot-balancing.jpg`: Neurality robot, from Krishna and the private course repo.
+- `assets/My Team.avif` is the untracked original team photo. Keep it out of git.
 
 ## Conventions
+- Page order: hero, career timeline + role panel, highlight reel, projects, skills, contact. On load **no role is selected** (no panel, no cursor). A bar click, highlight card click or `#role-<id>` deep link opens a role.
+- Role panel is two columns: story on the left; gallery (or illustration), proofs, link and rec card on the right.
 - Timeline bars are placed by decimal year (axis 2019.5 to 2028.5), two lanes: Education / Work & leadership. Leadership roles (Formula Manipal, TA) sit in the work lane with `kind: "lead"` (purple bar). Bars in one lane must not overlap. Cereble was removed on purpose. Bars have min-width 68px, so keep short labels (e.g. "TA", not "Teaching Assistant").
 - At 760px and below, the timeline becomes a vertical list. Check phone width after any timeline change.
 - Deep links: `#role-<id>` (e.g. `#role-galaxeye`).
@@ -39,15 +48,22 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
 3. Penn role impact: `[IN PROGRESS: add results as projects finish]`.
 4. GalaxEye board photo caption: confirm it is the board Krishna wrote firmware for, and the chip (currently says Zynq UltraScale+ payload board; CEO post calls it AvionEye-I).
 5. Resolved: hero tagline is now "I write the code that brings hardware to life, from a radar on a drone to 7,000+ EV chargers."
-6. Recommendations: Astrome and Tohands excerpts added; GalaxEye has none. Still to do: a headshot.
+6. Recommendations: Astrome and Tohands excerpts added (Krishna approved by pushing). GalaxEye has none. Still to do: a headshot.
 7. Resume PDF in `assets/` contains Krishna's US phone number and is public in the repo. Replace with a version without it, or confirm he is fine publishing it.
 8. Neurality project link is null (repo is private; photos were copied from it into `assets/img/penn-*`). Set it once the repo goes public (URL is in a comment in `data.js`).
 9. Parked: Statiq QA/QC tool (mobile app plus ESP32 over Bluetooth); possible animated GigaSat-on-a-ship artifact (line-of-sight link to a satellite).
-10. Highlight reel layout: Krishna will sketch a new arrangement of the card sentences.
+10. Highlight reel layout: Krishna will sketch a new arrangement of the card sentences. Wait for the drawing.
+11. Penn/Neurality credits say "My photo"/"My video"; it is a team project, so ask whether to credit "Team Neurality".
+12. Confirm the Google Drive robot-video folder is shared as "Anyone with the link".
+13. GigaSat caption says Krishna "designed the antenna control unit that steers its beam". It does not claim the unit ships in the product (the role text calls it a proof of concept). Strengthen only if Krishna confirms.
+14. Team photo credit is "My photo"; confirm who took it.
 
 ## How to work
 - Preview: `python3 -m http.server 8000` in the repo root, then open http://localhost:8000.
 - Before pushing, check dark, light and phone width (about 390px). Check that images load and the timeline labels are not truncated.
 - Commit small, descriptive messages and push to `main`. No build or deploy command is needed.
 - Cache busting: GitHub Pages serves files with a 10-minute browser cache. `index.html` loads `styles.css`, `data.js`, `art.js` and `script.js` with `?v=<YYYYMMDDHHMM>`; bump that value in all four places whenever any of those files change, or visitors keep seeing the old version.
+- Push access: the SSH key on Krishna's laptop belongs to the Penn GitHub account (`jadejak4AtPenn`). Pushing to `jadejak4/jadejak4.github.io` works now. If it is denied again, ask Krishna to fix access rather than changing remotes.
+- Tools on this machine: Pillow 9 (no AVIF/ffmpeg). Decode AVIF or inspect video with headless `google-chrome` (screenshot or `--dump-dom`). Instagram and LinkedIn pages need Claude in Chrome; Firecrawl will not serve them.
+- Verify a push is live: `curl -s "https://jadejak4.github.io/data.js?t=$(date +%s)" | grep <new text>`, usually live in about 40 s.
 - Do not commit secrets. Do not rewrite `data.js` structure without updating `script.js` to match.
