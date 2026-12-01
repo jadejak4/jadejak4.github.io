@@ -149,7 +149,8 @@
     ]);
 
     var sideKids = [];
-    if (r.flow && r.flow.length) {
+    /* "How it works" flow diagrams: archived for now. Set showFlow: true in data.js to bring them back. */
+    if (S.showFlow && r.flow && r.flow.length) {
       var flow = h("div", { class: "flow", role: "img", "aria-label": "How it works: " + r.flow.join(", then ") });
       r.flow.forEach(function (t, i) {
         flow.appendChild(h("span", { class: "flow__box" + ((r.mine || []).indexOf(i) >= 0 ? " flow__box--mine" : ""), text: t }));

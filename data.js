@@ -23,6 +23,9 @@ window.SITE = {
   github: "https://github.com/jadejak4",
   resume: "assets/Krishnapal_Jadeja_Resume.pdf",
 
+  /* "How it works" flow diagrams in role panels. Archived (hidden) for now; each role keeps its flow data. */
+  showFlow: false,
+
   /* Timeline range (decimal years). */
   range: { start: 2019.5, end: 2028.5 },
 
