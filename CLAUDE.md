@@ -24,6 +24,7 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
 - Highlight-reel hint uses sessionStorage `kj-hint`.
 - "How it works" flow diagrams are archived: `showFlow: false` in `data.js` hides them on every role; the `flow`/`mine` data is kept.
 - Each role in `data.js` has: id, dates (decimal start/end), problem/did/why text, bullets, chips, flow, art key or media, optional proofs, optional gallery (shown in the panel's right column instead of the illustration), `rec`.
+- Gallery items: `{ src | video, tag, caption, credit, url?, wide?, ratio?, pos? }`. `video` = a short mp4 that autoplays muted and loops like a GIF (Penn/Neurality). `ratio` sets the tile aspect, `pos` the crop focus. A role's `link: { label, url }` adds a link under the panel (Penn: Google Drive robot videos).
 - `rec` = `{ quote, name, title, profile, url }`, rendered as the "What my manager said" card. Filled for Astrome (Mohith K Parihar) and Tohands (Sharanjeet Singh Mago), excerpted from Krishna's LinkedIn recommendations. GalaxEye has none.
 - Public contact email is **jadejak4@gmail.com** (not the Penn address). Keep it that way everywhere.
 
@@ -40,7 +41,7 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
 5. Resolved: hero tagline is now "I write the code that brings hardware to life, from a radar on a drone to 7,000+ EV chargers."
 6. Recommendations: Astrome and Tohands excerpts added; GalaxEye has none. Still to do: a headshot.
 7. Resume PDF in `assets/` contains Krishna's US phone number and is public in the repo. Replace with a version without it, or confirm he is fine publishing it.
-8. Neurality project link is null. Set it once the repo goes public (URL is in a comment in `data.js`).
+8. Neurality project link is null (repo is private; photos were copied from it into `assets/img/penn-*`). Set it once the repo goes public (URL is in a comment in `data.js`).
 9. Parked: Statiq QA/QC tool (mobile app plus ESP32 over Bluetooth); possible animated GigaSat-on-a-ship artifact (line-of-sight link to a satellite).
 10. Highlight reel layout: Krishna will sketch a new arrangement of the card sentences.
 

@@ -285,7 +285,8 @@ blockquote.proof-embed { margin: 0; padding: 14px; border: 1px dashed var(--line
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
 .shot { margin: 0; display: flex; flex-direction: column; gap: 8px; scroll-snap-align: start; min-width: 0; }
 .shot__img { padding: 0; border: 1px solid var(--line); background: var(--panel-2); cursor: zoom-in; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
-.shot__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.shot__img img, .shot__img video { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; display: block; }
+.shot__img--video { cursor: default; }
 .shot--wide { grid-column: 1 / -1; }
 .shot--wide .shot__img { aspect-ratio: 91 / 54; }
 .shot__img--contain { background: #fff; }

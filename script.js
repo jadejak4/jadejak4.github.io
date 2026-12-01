@@ -166,10 +166,24 @@
     if (r.gallery && r.gallery.length) {
       sideKids.push(h("span", { class: "label", text: r.galleryLabel || "In public photos · click to enlarge" }));
       sideKids.push(h("div", { class: "gallery" }, r.gallery.map(function (g, i) {
+        /* Optional per-item framing: ratio (CSS aspect-ratio for the tile) and pos (object-position). */
+        var frame = (g.ratio ? "aspect-ratio:" + g.ratio + ";" : "");
+        var fit = g.pos ? "object-position:" + g.pos + ";" : "";
+        var tile;
+        if (g.video) {
+          /* A short looping clip that plays on its own (muted, inline), like a GIF. */
+          var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var v = h("video", { src: g.video, muted: "", loop: "", playsinline: "", preload: "auto", "aria-label": g.caption, style: fit });
+          v.muted = true;
+          if (still) v.controls = true; else { v.autoplay = true; v.play && v.play().catch(function () {}); }
+          tile = h("div", { class: "shot__img shot__img--video", style: frame }, [v]);
+        } else {
+          tile = h("button", { class: "shot__img" + (g.fit === "contain" ? " shot__img--contain" : ""), type: "button", style: frame, "aria-label": "Enlarge: " + g.caption, onclick: function () { openLightbox(g); } }, [
+            h("img", { src: g.src, alt: g.caption, loading: "lazy", style: fit })
+          ]);
+        }
         return h("figure", { class: "shot" + (g.wide ? " shot--wide" : "") }, [
-          h("button", { class: "shot__img" + (g.fit === "contain" ? " shot__img--contain" : ""), type: "button", "aria-label": "Enlarge: " + g.caption, onclick: function () { openLightbox(g); } }, [
-            h("img", { src: g.src, alt: g.caption, loading: "lazy" })
-          ]),
+          tile,
           h("figcaption", null, [
             h("span", { class: "shot__tag", text: (i + 1 < 10 ? "0" : "") + (i + 1) + " · " + g.tag }),
             h("span", { class: "shot__cap", text: g.caption }),

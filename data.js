@@ -145,6 +145,10 @@ window.SITE = {
       flow: ["EV charger", "Charger firmware", "OCPP data link", "Central network"],
       mine: [1, 2],
       photo: { src: null, art: "charger", caption: "Chargers on one network (illustration)" },
+      galleryLabel: "In the field · click to enlarge",
+      gallery: [
+        { src: "assets/img/statiq-1-charger.jpg", wide: true, ratio: "4 / 3", pos: "center 42%", tag: "Gujarat", caption: "A Statiq charger installed in Gujarat. My ESP32 firmware connected chargers like this one to Statiq’s network.", credit: "My photo" }
+      ],
       rec: null
     },
     {
@@ -205,6 +209,13 @@ window.SITE = {
       flow: ["Tilt sensor", "Angle filter", "Balance control", "Motor drivers", "Robot"],
       mine: [1, 2, 3],
       photo: { src: null, art: "robot", caption: "Neurality (illustration)" },
+      galleryLabel: "Neurality, my self-balancing robot · click a photo to enlarge",
+      gallery: [
+        { video: "assets/img/penn-1-neurality.mp4", wide: true, ratio: "16 / 9", tag: "In action", caption: "Neurality holding its balance on its own.", credit: "My video" },
+        { src: "assets/img/penn-2-robot-surface.jpg", tag: "Reading the floor", caption: "Its screen shows the surface it detects from motion data alone, here “FLOOR”.", credit: "My photo" },
+        { src: "assets/img/penn-3-robot-balancing.jpg", pos: "center 40%", tag: "Balancing", caption: "Upright on two wheels; the screen shows its live tilt angle.", credit: "My photo" }
+      ],
+      link: { label: "Watch more robot videos (Google Drive)", url: "https://drive.google.com/drive/folders/1gnBGEA0V6vSkBE7Sv3yNeTMO7xw5v6kH" },
       rec: null
     },
     {
@@ -231,7 +242,7 @@ window.SITE = {
       desc: "A two-wheeled robot that balances itself and recognises the floor it’s on. I wrote the balance control loop and motor drivers in bare-metal C.",
       tech: "STM32 · PID · stepper drivers · TinyML",
       link: null, /* repo goes public later: "https://github.com/upenn-embedded/ese5190f26-final-project-T02Neurality" */
-      photo: { src: null, art: "robot", caption: "Neurality" }
+      photo: { src: "assets/img/penn-2-robot-surface.jpg", caption: "Neurality" }
     },
     {
       tag: "Penn · ESE 5320", name: "ARM + FPGA compression pipeline",
