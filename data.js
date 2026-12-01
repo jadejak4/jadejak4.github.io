@@ -113,6 +113,11 @@ window.SITE = {
       flow: ["Motion sensor", "Steering algorithm", "Chip driver", "Beam chip", "Antenna array"],
       mine: [1, 2],
       photo: { src: null, art: "array", caption: "GigaSat on a ship, steering its beam to a satellite (illustration)" },
+      galleryLabel: "The product · click to enlarge",
+      gallery: [
+        { src: "assets/img/astrome-1-gigasat.jpg", wide: true, tag: "GigaSat", caption: "GigaSat, Astrome’s flat-panel satellite terminal for ships and land vehicles. I designed the antenna control unit that steers its beam.", credit: "Astrome Technologies (astrome.co)",
+          url: "https://astrome.co/gigasat/" }
+      ],
       proof: [
         { tag: "Product", title: "GigaSat: Astrome’s flat-panel satellite antenna for ships and land vehicles", source: "astrome.co", date: "",
           url: "https://astrome.co/gigasat/" }
