@@ -249,6 +249,7 @@
     var r = byId(id); if (!r) return;
     $$("[data-role]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-role") === id ? "true" : "false"); });
     var cur = $("[data-cursor]");
+    cur.hidden = false; $("[data-panel]").hidden = false;
     cur.style.left = pct(r.start);
     $("[data-cursor-label]").textContent = String(Math.floor(r.start));
     renderPanel(r);
@@ -261,7 +262,8 @@
   }
 
   var fromHash = (location.hash.match(/^#role-([\w-]+)/) || [])[1];
-  select(byId(fromHash) ? fromHash : "galaxeye", false);
+  /* Nothing is selected on load; a #role-<id> deep link opens that role. */
+  if (fromHash && byId(fromHash)) select(fromHash, false);
   if (fromHash && byId(fromHash)) setTimeout(function () { $("#experience").scrollIntoView(); }, 50);
 
   /* ---------- projects ---------- */
