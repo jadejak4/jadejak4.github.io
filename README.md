@@ -21,12 +21,13 @@ All text lives in **`data.js`**. Search for `[` to find every placeholder still 
 
 - **Resume:** save your PDF as `assets/Krishnapal_Jadeja_Resume.pdf` (or change `resume:` in `data.js`).
 - **Photos:** put images in `assets/img/` and set e.g. `photo: { src: "assets/img/galaxeye.jpg", caption: "SAR payload electronics" }`. Landscape, ~1600 px wide, under 400 KB each.
+- **Photo gallery:** on a role, set `gallery: [{ src, tag, caption, credit, url, wide? }]`. It shows in the right column of the role panel; `wide: true` spans both columns.
 - **Recommendations:** on a role, set
-  `rec: { quote: "…", name: "Jane Doe", title: "Head of Payloads, GalaxEye", url: "https://linkedin.com/in/…" }`.
+  `rec: { quote: "…", name: "Jane Doe", title: "My manager at …", profile: "https://linkedin.com/in/…", url: "<link to the full rec>" }`.
   Leave `rec: null` to hide the block.
 - **Timeline bars:** `start` / `end` are decimal years (Jun 2024 ≈ 2024.45).
 
 ## Handy links
 
-- Deep link to a role: `https://jadejak4.github.io/#role-galaxeye` (also `astrome`, `statiq`, `tohands`, `fm`, `penn`, `manipal`). Good for cover letters.
+- Deep link to a role: `https://jadejak4.github.io/#role-galaxeye` (also `astrome`, `statiq`, `tohands`, `fm`, `ta`, `penn`, `manipal`). Good for cover letters.
 - Light/dark toggle is in the nav; the visitor's choice is remembered.

@@ -6,8 +6,7 @@
   var root = document.documentElement;
   var LANES = [
     { key: "edu", name: "Education" },
-    { key: "work", name: "Work" },
-    { key: "lead", name: "Leadership" }
+    { key: "work", name: "Work & leadership" }
   ];
 
   /* ---------- helpers ---------- */
@@ -26,6 +25,7 @@
   function $(sel) { return document.querySelector(sel); }
   function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
   function pct(y) { return ((y - R0) / SPAN * 100).toFixed(3) + "%"; }
+  function roleVars(r) { return laneVars(r.kind === "lead" ? "lead" : r.lane); }
   function laneVars(key) { return "--lane-c: var(--lane-" + key + "); --lane-dim: var(--lane-" + key + "-dim);"; }
   function byId(id) { return S.roles.filter(function (r) { return r.id === id; })[0]; }
 
@@ -46,7 +46,7 @@
   /* ---------- hero trace: the work lane drawn as a digital signal ---------- */
   (function () {
     var lo = 50, hi = 12, d = "M0 " + lo;
-    S.roles.filter(function (r) { return r.lane === "work"; })
+    S.roles.filter(function (r) { return r.lane === "work" && r.kind !== "lead"; })
       .sort(function (a, b) { return a.start - b.start; })
       .forEach(function (r) {
         var x1 = ((r.start - R0) / SPAN * 1000).toFixed(1), x2 = ((r.end - R0) / SPAN * 1000 - 3).toFixed(1);
@@ -93,9 +93,9 @@
     var lane = h("div", { class: "lane", style: laneVars(L.key) });
     S.roles.filter(function (r) { return r.lane === L.key; }).forEach(function (r) {
       lane.appendChild(h("button", {
-        class: "bar", type: "button", "data-role": r.id, "aria-pressed": "false",
+        class: "bar" + (r.kind === "lead" ? " bar--lead" : ""), type: "button", "data-role": r.id, "aria-pressed": "false",
         "aria-label": r.org + ", " + r.dates,
-        style: "left:" + pct(r.start) + "; width:" + ((r.end - r.start) / SPAN * 100).toFixed(3) + "%;",
+        style: roleVars(r) + "left:" + pct(r.start) + "; width:" + ((r.end - r.start) / SPAN * 100).toFixed(3) + "%;",
         onclick: function () { select(r.id, false); }
       }, [r.short]));
     });
@@ -105,8 +105,8 @@
   /* ---------- phone list (newest first) ---------- */
   var list = $("[data-tl-list]");
   S.roles.slice().sort(function (a, b) { return b.start - a.start; }).forEach(function (r) {
-    var laneName = LANES.filter(function (L) { return L.key === r.lane; })[0].name;
-    list.appendChild(h("li", { class: "tl-item", style: laneVars(r.lane) }, [
+    var laneName = r.kind === "lead" ? "Leadership" : r.lane === "edu" ? "Education" : "Work";
+    list.appendChild(h("li", { class: "tl-item", style: roleVars(r) }, [
       h("button", { type: "button", "data-role": r.id, "aria-pressed": "false", onclick: function () { select(r.id, true); } }, [
         h("span", { class: "tl-item__org", text: r.org }),
         h("span", { class: "tl-item__lane", text: laneName }),
@@ -162,7 +162,23 @@
       });
       sideKids.push(h("span", { class: "label", text: "How it works · the parts I built are highlighted" }), flow);
     }
-    sideKids.push(figure(r.photo));
+    if (r.gallery && r.gallery.length) {
+      sideKids.push(h("span", { class: "label", text: r.galleryLabel || "In public photos · click to enlarge" }));
+      sideKids.push(h("div", { class: "gallery" }, r.gallery.map(function (g, i) {
+        return h("figure", { class: "shot" + (g.wide ? " shot--wide" : "") }, [
+          h("button", { class: "shot__img" + (g.fit === "contain" ? " shot__img--contain" : ""), type: "button", "aria-label": "Enlarge: " + g.caption, onclick: function () { openLightbox(g); } }, [
+            h("img", { src: g.src, alt: g.caption, loading: "lazy" })
+          ]),
+          h("figcaption", null, [
+            h("span", { class: "shot__tag", text: (i + 1 < 10 ? "0" : "") + (i + 1) + " · " + g.tag }),
+            h("span", { class: "shot__cap", text: g.caption }),
+            g.url ? h("a", { class: "shot__src", href: g.url, target: "_blank", rel: "noopener", text: "Source: " + g.credit + " ↗" }) : h("span", { class: "shot__src", text: g.credit })
+          ])
+        ]);
+      })));
+    } else {
+      sideKids.push(figure(r.photo));
+    }
     if (r.proof && r.proof.length) {
       var proofKids = [h("span", { class: "label", text: "Seen in public" })];
       r.proof.forEach(function (pf) {
@@ -185,31 +201,24 @@
     }
     if (r.link && r.link.url) sideKids.push(h("a", { class: "role__link", href: r.link.url, target: "_blank", rel: "noopener", text: r.link.label + " →" }));
     if (r.rec && r.rec.quote) {
-      var cite = r.rec.url ? h("a", { href: r.rec.url, target: "_blank", rel: "noopener" }, [r.rec.name]) : r.rec.name;
-      sideKids.push(h("div", { class: "rec" }, [
-        h("blockquote", { text: "“" + r.rec.quote + "”" }),
-        h("cite", null, ["— ", cite, ", " + r.rec.title])
-      ]));
+      var rec = h("figure", { class: "rec" }, [
+        h("span", { class: "rec__label" }, [h("i", { class: "rec__dot", "aria-hidden": "true" }), "What my manager said"]),
+        h("span", { class: "rec__mark", "aria-hidden": "true", text: "“" }),
+        h("blockquote", { class: "rec__quote", text: r.rec.quote }),
+        h("figcaption", { class: "rec__who" }, [
+          r.rec.profile ? h("a", { class: "rec__name", href: r.rec.profile, target: "_blank", rel: "noopener", text: r.rec.name }) : h("span", { class: "rec__name", text: r.rec.name }),
+          h("span", { class: "rec__title", text: r.rec.title })
+        ])
+      ]);
+      if (r.rec.url) rec.appendChild(h("a", { class: "rec__link", href: r.rec.url, target: "_blank", rel: "noopener", text: "Read the full recommendation on LinkedIn ↗" }));
+      var tr = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      tr.setAttribute("class", "rec__trace"); tr.setAttribute("viewBox", "0 0 300 14"); tr.setAttribute("preserveAspectRatio", "none"); tr.setAttribute("aria-hidden", "true");
+      tr.innerHTML = '<path d="M0 12H40V2H70V12H120V2H135V12H180V2H230V12H300"/>';
+      rec.appendChild(tr);
+      sideKids.push(rec);
     }
     var side = h("div", { class: "panel__side" }, sideKids);
     panel.appendChild(main); panel.appendChild(side);
-    if (r.gallery && r.gallery.length) {
-      var strip = h("div", { class: "gallery" }, r.gallery.map(function (g, i) {
-        return h("figure", { class: "shot" }, [
-          h("button", { class: "shot__img" + (g.fit === "contain" ? " shot__img--contain" : ""), type: "button", "aria-label": "Enlarge: " + g.caption, onclick: function () { openLightbox(g); } }, [
-            h("img", { src: g.src, alt: g.caption, loading: "lazy" })
-          ]),
-          h("figcaption", null, [
-            h("span", { class: "shot__tag", text: (i + 1 < 10 ? "0" : "") + (i + 1) + " · " + g.tag }),
-            h("span", { class: "shot__cap", text: g.caption }),
-            h("a", { class: "shot__src", href: g.url, target: "_blank", rel: "noopener", text: "Source: " + g.credit + " ↗" })
-          ])
-        ]);
-      }));
-      panel.appendChild(h("div", { class: "panel__gallery" }, [
-        h("span", { class: "label", text: "Prototype to product · in public photos" }), strip
-      ]));
-    }
     if (r.proof && r.proof.some(function (p) { return p.embed; })) loadTweets(panel);
   }
 
@@ -218,7 +227,8 @@
   function openLightbox(g) {
     $("[data-lb-img]").src = g.src; $("[data-lb-img]").alt = g.caption;
     $("[data-lb-cap]").textContent = g.tag + " — " + g.caption;
-    var a = $("[data-lb-src]"); a.href = g.url; a.textContent = "Source: " + g.credit + " ↗";
+    var a = $("[data-lb-src]");
+    if (g.url) { a.href = g.url; a.textContent = "Source: " + g.credit + " ↗"; a.hidden = false; } else { a.removeAttribute("href"); a.hidden = true; }
     if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
   }
   $("[data-lb-close]").addEventListener("click", function () { lb.close ? lb.close() : lb.removeAttribute("open"); });

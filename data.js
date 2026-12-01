@@ -6,14 +6,14 @@
    (sar, array, charger, battery, car, robot, pcb, pipeline, dash, target).
    photo.credit adds a source line under the image, e.g. "Image: GalaxEye, shared publicly".
    link: { label, url } adds a "See the product" link to a role.
-   Recommendations: set rec to { quote, name, title, url } — or leave null to hide.
+   Recommendations: set rec to { quote, name, title, profile, url } (profile = their LinkedIn, url = the full rec) — or leave null to hide.
    ========================================================================== */
 
 window.SITE = {
   name: "Krishnapal Jadeja",
   initials: "KJ",
   title: "Embedded Firmware Engineer",
-  tagline: "I turn hardware prototypes into products. My firmware runs a drone-mounted radar, a self-steering antenna, 10,000+ consumer devices and 7,000+ EV chargers.",
+  tagline: "I write the code that brings hardware to life, from a radar on a drone to 7,000+ EV chargers.",
   status: "Open to Summer 2027 firmware & embedded internships",
   location: "Philadelphia, PA",
   hardware: "Zynq UltraScale+ · Cortex-M4/M7 · Cortex-A53 · ESP32 · STM32",
@@ -34,7 +34,7 @@ window.SITE = {
     { value: "4 ms", label: "I steered antenna beams every 4 ms, within 1°", why: "Fast enough to hold a satellite link from a moving ship.", role: "astrome" }
   ],
 
-  /* lane: "edu" | "work" | "lead"   start/end: decimal years (Jun 2024 ≈ 2024.45) */
+  /* lane: "edu" | "work"; kind: "lead" marks leadership roles in the work lane (purple bar).   start/end: decimal years (Jun 2024 ≈ 2024.45) */
   roles: [
     {
       id: "galaxeye", lane: "work", start: 2024.45, end: 2025.78,
@@ -45,7 +45,7 @@ window.SITE = {
       impact: "8× faster data writes kept up with the radar at under 1% data loss, improved image quality and turned the prototype into GalaxEye’s first product.",
       bullets: [
         "Raised PCIe write throughput 8× to keep pace with the SAR data-acquisition pipeline",
-        "Ran SAR compression on the board with ARM NEON intrinsics: over 30× for real-time streaming over a limited downlink [CONFIRM: resume says 30×, LinkedIn says 10×]",
+        "Ran SAR compression on the board with ARM NEON intrinsics: over 30× for real-time streaming over a limited downlink",
         "Built an automated hardware-in-the-loop test jig on a self-hosted GitHub Actions runner, cutting manual testing time by ~20%",
         "Custom Linux BSP (Petalinux / Yocto) for the Zynq UltraScale+ MPSoC, plus a multi-process userspace app for payload communication"
       ],
@@ -53,7 +53,8 @@ window.SITE = {
       flow: ["Radar receiver", "Data capture", "Storage writes (PCIe)", "Compression", "Onboard Linux", "Downlink"],
       mine: [1, 2, 3, 4],
       photo: { src: null, art: "sar", caption: "Drone-mounted SAR payload (illustration)" },
-      /* Photo strip shown under the role. Click a photo to enlarge it. */
+      /* Photos shown in the right column of the role panel. Click a photo to enlarge it. */
+      galleryLabel: "Prototype to product · in public photos",
       gallery: [
         { src: "assets/img/galaxeye-1-prototype.jpg", tag: "Before · Aug 2023", caption: "The prototype I inherited: India’s first private aerial SAR, a large box flown on a heavy drone.", credit: "GalaxEye on LinkedIn",
           url: "https://www.linkedin.com/posts/first-drone-sar-of-india-built-by-galaxeye-ugcPost-7097924699170471937-ANCJ/" },
@@ -85,7 +86,12 @@ window.SITE = {
       flow: ["Battery voltage", "Adaptive estimator", "Battery %", "Device screen"],
       mine: [1, 2],
       photo: { src: null, art: "battery", caption: "Battery estimation without a current sensor (illustration)" },
-      rec: null
+      rec: {
+        quote: "He takes the time to explore different system designs and identify the best solution for a given problem… a great overall engineer who is capable of thinking through complex problems and finding effective solutions.",
+        name: "Sharanjeet Singh Mago", title: "My manager at Astrome and Tohands · Embedded Systems & Device Engineering Leader",
+        profile: "https://www.linkedin.com/in/sharanjeetsinghmago/",
+        url: "https://www.linkedin.com/in/jadejak4dotc/details/recommendations/"
+      }
     },
     {
       id: "astrome", lane: "work", start: 2023.6, end: 2024.45,
@@ -108,7 +114,12 @@ window.SITE = {
         { tag: "Product", title: "GigaSat: Astrome’s flat-panel satellite antenna for ships and land vehicles", source: "astrome.co", date: "",
           url: "https://astrome.co/gigasat/" }
       ],
-      rec: null
+      rec: {
+        quote: "You can hand him a complex problem, and he will just run with it. He takes total ownership of his work and consistently delivers solid, reliable code.",
+        name: "Mohith K Parihar", title: "My direct manager on GigaSat at Astrome · now Space Systems Lead",
+        profile: "https://www.linkedin.com/in/mohith-k-parihar/",
+        url: "https://www.linkedin.com/in/jadejak4dotc/details/recommendations/"
+      }
     },
     {
       id: "statiq", lane: "work", start: 2023.0, end: 2023.55,
@@ -129,25 +140,7 @@ window.SITE = {
       rec: null
     },
     {
-      id: "cereble", lane: "work", start: 2022.0, end: 2022.33,
-      short: "Cereble", org: "Cereble", role: "Firmware Development Engineer Intern",
-      dates: "Jan – Apr 2022", place: "Pune, India",
-      problem: "Professional rifle and pistol shooters need an electronic target that finds exactly where each pellet hit.",
-      did: "Worked on the target’s firmware, which locates each shot from the sound it makes, and tested it with professional shooters.",
-      impact: "Measured the gap between estimated and actual hits, then added a linear-regression correction to reduce it.",
-      bullets: [
-        "Firmware for a sound-based pellet-detection system",
-        "Field testing with professional shooters to tabulate estimated vs actual shot locations",
-        "Linear-regression model integrated to reduce location error"
-      ],
-      stack: ["Firmware", "Acoustic sensing", "Regression"],
-      flow: ["Shot sound", "Microphones", "Location estimate", "Correction", "Score"],
-      mine: [2, 3],
-      photo: { src: null, art: "target", caption: "Acoustic shot location (illustration)" },
-      rec: null
-    },
-    {
-      id: "fm", lane: "lead", start: 2020.1, end: 2022.62,
+      id: "fm", lane: "work", kind: "lead", start: 2020.1, end: 2022.62,
       short: "Formula Manipal", org: "Formula Manipal", role: "Electronics & Controls Head (2021–22) · Electronics Engineer (2020–22)",
       dates: "Feb 2020 – Aug 2022", place: "Manipal, India",
       problem: "A student race team needs reliable electronics and live data from the car to compete internationally.",
@@ -163,10 +156,18 @@ window.SITE = {
       flow: ["Car sensors", "Sensor nodes", "Car network (CAN)", "Data logger", "Live dashboard"],
       mine: [1, 2, 3, 4],
       photo: { src: null, art: "car", caption: "Car data network (illustration)" },
+      galleryLabel: "The team and the car · click to enlarge",
+      gallery: [
+        { src: "assets/img/fm-1-team.jpg", wide: true, tag: "The team", caption: "My team with our car, FMX-1, and its spec board at competition. I’m the one circled.", credit: "My photo", url: null },
+        { src: "assets/img/fm-2-car.jpg", tag: "The car · 2022", caption: "FMX-1, car #296. I led the team that built its electronics, wiring and live data system.", credit: "Formula Manipal on Instagram",
+          url: "https://www.instagram.com/formulamanipal/p/ClEMKrCLFL_/" },
+        { src: "assets/img/fm-3-hockenheim.jpg", tag: "Hockenheim · 2022", caption: "Rolling FMX-1 out at the Hockenheimring for Formula Student Germany 2022.", credit: "Formula Manipal on Instagram",
+          url: "https://www.instagram.com/formulamanipal/p/CjieZlsh1sP/" }
+      ],
       rec: null
     },
     {
-      id: "ta", lane: "lead", start: 2026.6, end: 2027.0,
+      id: "ta", lane: "work", kind: "lead", start: 2026.6, end: 2027.0,
       short: "TA", org: "University of Pennsylvania", role: "Teaching Assistant, ESE 5180 · Grader, Wharton MGMT 2670",
       dates: "Aug 2026 – present", place: "Philadelphia, PA",
       problem: "Graduate students learning IoT need hands-on help with wireless, security and scaling.",
