@@ -148,7 +148,7 @@ window.SITE = {
       dates: "Feb 2020 – Aug 2022", place: "Manipal, India",
       problem: "A student race team needs reliable electronics and live data from the car to compete internationally.",
       did: "Led the 11-person electronics team and built the car’s wiring harness, safety shutdown circuits and CAN data-acquisition system with telemetry.",
-      impact: "Competed at Formula Student Germany 2022; awards include the Ather Energy Software Award (Vehicle Tech) and the Engineering Design Event at Formula Bharat E 2021. [CONFIRM award wording]",
+      impact: "Competed at Formula Student Germany 2022; awards include the Ather Energy Software Award (Vehicle Tech) and the Engineering Design Event at Formula Bharat E 2021.",
       bullets: [
         "CAN data-acquisition system from scratch, with round-robin scheduling between nodes and live telemetry",
         "Wiring harness for a CBR 600 RR engine and MoTeC M400 ECU, plus safety circuits and the shutdown system",

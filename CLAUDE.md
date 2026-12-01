@@ -34,7 +34,7 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
 
 ## Open items (do not invent answers; ask Krishna)
 1. Resolved: compression is 30x. Update LinkedIn to match if it still says 10x.
-2. `data.js` Formula Manipal impact: `[CONFIRM award wording]` (Ather Energy Software Award, Vehicle Tech; Engineering Design Event, Formula Bharat E 2021).
+2. Resolved: removed the `[CONFIRM award wording]` tag; Formula Manipal impact keeps the award wording as written.
 3. Penn role impact: `[IN PROGRESS: add results as projects finish]`.
 4. GalaxEye board photo caption: confirm it is the board Krishna wrote firmware for, and the chip (currently says Zynq UltraScale+ payload board; CEO post calls it AvionEye-I).
 5. Resolved: hero tagline is now "I write the code that brings hardware to life, from a radar on a drone to 7,000+ EV chargers."
