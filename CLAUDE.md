@@ -48,4 +48,5 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
 - Preview: `python3 -m http.server 8000` in the repo root, then open http://localhost:8000.
 - Before pushing, check dark, light and phone width (about 390px). Check that images load and the timeline labels are not truncated.
 - Commit small, descriptive messages and push to `main`. No build or deploy command is needed.
+- Cache busting: GitHub Pages serves files with a 10-minute browser cache. `index.html` loads `styles.css`, `data.js`, `art.js` and `script.js` with `?v=<YYYYMMDDHHMM>`; bump that value in all four places whenever any of those files change, or visitors keep seeing the old version.
 - Do not commit secrets. Do not rewrite `data.js` structure without updating `script.js` to match.
