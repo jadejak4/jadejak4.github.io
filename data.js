@@ -89,6 +89,10 @@ window.SITE = {
       flow: ["Battery voltage", "Adaptive estimator", "Battery %", "Device screen"],
       mine: [1, 2],
       photo: { src: null, art: "battery", caption: "Battery estimation without a current sensor (illustration)" },
+      galleryLabel: "The company · click to enlarge",
+      gallery: [
+        { src: "assets/img/tohands-1-shark-tank.jpg", wide: true, ratio: "3 / 2", tag: "Shark Tank India", caption: "Tohands and its smart calculator on Shark Tank India, which backed the company before I joined.", credit: "Shark Tank India" }
+      ],
       rec: {
         quote: "He takes the time to explore different system designs and identify the best solution for a given problem… a great overall engineer who is capable of thinking through complex problems and finding effective solutions.",
         name: "Sharanjeet Singh Mago", title: "My manager at Astrome and Tohands · Embedded Systems & Device Engineering Leader",
