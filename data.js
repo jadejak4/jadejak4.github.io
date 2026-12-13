@@ -271,7 +271,6 @@ window.SITE = {
     { group: "Hardware", items: "ARM Cortex-M4 / M7, Cortex-A53 / A9, Zynq UltraScale+, Zynq-7000, STM32, ESP32" },
     { group: "Software & build", items: "Bare-metal, FreeRTOS, Embedded Linux (Yocto / BSP), Git, CMake, BitBake, Vivado, GitHub Actions" },
     { group: "Interfaces", items: "UART, I2C, SPI, CAN, PCIe, Bluetooth, Zigbee, Ethernet, OCPP" },
-    { group: "Debug & test", items: "JTAG, GDB, OpenOCD, logic analyzer, oscilloscope, hardware-in-the-loop testing" },
-    { group: "Boards", items: "Bring-up across hardware revisions, 4+ layer and phased-array boards; two-layer PCB design in Eagle; wiring harnesses" }
+    { group: "Debug & test", items: "JTAG, GDB, OpenOCD, logic analyzer, oscilloscope, hardware-in-the-loop testing" }
   ]
 };
