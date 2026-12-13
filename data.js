@@ -204,14 +204,10 @@ window.SITE = {
       id: "penn", lane: "edu", start: 2026.6, end: 2028.4,
       short: "Penn · MSE EE", org: "University of Pennsylvania", role: "MSE, Electrical Engineering",
       dates: "Aug 2026 – May 2028", place: "Philadelphia, PA",
-      problem: "Go deeper into SoC architecture, hardware acceleration and machine learning on small devices.",
-      did: "Coursework in embedded systems, system-on-chip architecture and statistics for data science, with two hands-on builds: a self-balancing robot and an FPGA-accelerated compression pipeline.",
-      impact: "[IN PROGRESS: add results as projects finish]",
-      bullets: [
-        "Neurality: two-wheeled self-balancing robot on an STM32 NUCLEO-F411RE in bare-metal C, with TinyML surface classification",
-        "ARM + FPGA compression pipeline: FastCDC chunking, NEON-SIMD SHA and an open-addressing dedup hash table"
+      facts: [
+        { k: "Relevant coursework", v: "Embedded Systems, Statistics for Machine Learning, System-on-Chip Architecture" }
       ],
-      stack: ["Bare-metal C", "STM32", "TinyML", "ARM NEON", "FPGA"],
+      bullets: [], stack: [],
       flow: ["Tilt sensor", "Angle filter", "Balance control", "Motor drivers", "Robot"],
       mine: [1, 2, 3],
       photo: { src: null, art: "robot", caption: "Neurality (illustration)" },
