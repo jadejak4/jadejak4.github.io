@@ -192,16 +192,21 @@ h1, h2, h3 { margin: 0; line-height: 1.05; }
 .tick { position: absolute; top: 0; transform: translateX(-50%); font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
 .lane { position: relative; height: 64px; border-bottom: 1.5px solid var(--lane-dim); }
 .bar {
-  position: absolute; bottom: -1.5px; height: 40px;
+  position: absolute; bottom: 7px; height: 38px;
   padding: 0 8px; text-align: left;
-  background: color-mix(in srgb, var(--lane-c) 16%, transparent); color: var(--lane-c); border: 1.5px solid var(--lane-c); border-bottom: 0;
+  background: color-mix(in srgb, var(--lane-c) 16%, transparent); color: var(--lane-c); border: 1.5px solid var(--lane-c); border-radius: 5px;
+  box-shadow: 0 4px 0 var(--lane-dim);
   font-family: var(--font-mono); font-size: 11px; font-weight: 600;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; min-width: 68px;
-  transition: background-color .15s ease, color .15s ease;
+  transition: background-color .15s ease, color .15s ease, transform .1s ease, box-shadow .1s ease;
 }
-.bar:hover { background: color-mix(in srgb, var(--lane-c) 32%, transparent); }
-.bar-hint { position: absolute; bottom: 43px; padding: 2px 8px; background: var(--accent); color: var(--on-accent); font-family: var(--font-mono); font-size: 10px; font-weight: 600; white-space: nowrap; pointer-events: none; animation: hint-bob 2.4s ease-in-out infinite; }
-.bar-hint::after { content: ""; position: absolute; top: 100%; left: 14px; border: 4px solid transparent; border-bottom: 0; border-top-color: var(--accent); }
+.bar:hover { background: color-mix(in srgb, var(--lane-c) 32%, transparent); transform: translateY(-2px); box-shadow: 0 6px 0 var(--lane-dim); }
+.bar:active { transform: translateY(4px); box-shadow: 0 0 0 var(--lane-dim); }
+.tap { position: absolute; bottom: 18px; margin-left: -24px; z-index: 2; pointer-events: none; }
+.tap svg { display: block; position: absolute; top: 0; left: 0; fill: var(--text); stroke: var(--bg); stroke-width: 1.5; stroke-linejoin: round; animation: tap-press 1.8s ease-in-out infinite; }
+.tap i { position: absolute; top: -11px; left: -11px; width: 26px; height: 26px; border: 2px solid var(--accent); border-radius: 50%; opacity: 0; animation: tap-ring 1.8s ease-out infinite; }
+@keyframes tap-press { 0%, 100% { transform: translate(9px, 9px); } 40%, 60% { transform: none; } 50% { transform: scale(.82); } }
+@keyframes tap-ring { 0%, 48% { opacity: 0; transform: scale(.2); } 52% { opacity: 1; } 90%, 100% { opacity: 0; transform: scale(1.5); } }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 0 0 10px; padding: 0; font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
 .legend li { display: flex; align-items: center; gap: 6px; }
 .legend i { width: 10px; height: 10px; }
@@ -216,7 +221,7 @@ h1, h2, h3 { margin: 0; line-height: 1.05; }
 .tl-item button::before { content: ""; position: absolute; left: -6px; top: 18px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--lane-c); }
 .tl-item button[aria-pressed="true"] { background: var(--panel); }
 .tl-item button[aria-pressed="true"]::before { background: var(--accent); border-color: var(--accent); }
-.tl-item button::after { content: "→"; grid-column: 2; grid-row: 2; justify-self: end; color: var(--lane-c); }
+.tl-item button::after { content: "→"; grid-column: 2; grid-row: 2; justify-self: end; width: 30px; height: 26px; display: grid; place-items: center; border: 1.5px solid var(--lane-c); border-radius: 5px; box-shadow: 0 3px 0 var(--lane-dim); color: var(--lane-c); }
 .tl-item__org { font-weight: 700; font-size: 16px; }
 .tl-item__lane { font-family: var(--font-mono); font-size: 10px; color: var(--lane-c); text-transform: uppercase; }
 .tl-item__dates { grid-column: 1; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }

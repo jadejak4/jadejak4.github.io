@@ -100,7 +100,12 @@
       }, [r.short]));
     });
     lanesEl.appendChild(lane);
-    if (L.key === "work") lane.appendChild(h("span", { class: "bar-hint", "aria-hidden": "true", style: "left:" + pct(byId("galaxeye").start), text: "Click a bar to open it" }));
+    if (L.key === "work") {
+      /* A mouse pointer tapping the GalaxEye bar, until any role opens. Shows "clickable" without a sentence to read. */
+      var tap = h("span", { class: "tap", "aria-hidden": "true", style: "left:" + pct(byId("galaxeye").end) });
+      tap.innerHTML = '<i></i><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 2v17l4.6-4.2 3 7 3.6-1.6-3-6.8H17z"/></svg>';
+      lane.appendChild(tap);
+    }
   });
 
   /* ---------- phone list (newest first) ---------- */
@@ -267,7 +272,7 @@
   /* ---------- selection ---------- */
   function select(id, scroll, flash) {
     var r = byId(id); if (!r) return;
-    var barHint = $(".bar-hint"); if (barHint) barHint.remove();
+    var tapEl = $(".tap"); if (tapEl) tapEl.remove();
     $$("[data-role]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-role") === id ? "true" : "false"); });
     var cur = $("[data-cursor]");
     cur.hidden = false; $("[data-panel]").hidden = false;
