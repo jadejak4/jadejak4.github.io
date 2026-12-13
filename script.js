@@ -66,10 +66,11 @@
   }
   S.stats.forEach(function (s, i) {
     var role = byId(s.role);
-    statsEl.appendChild(h("button", { class: "stat", type: "button", "aria-label": s.killer + ". " + s.why + " Read the story.", onclick: function () { dismissHint(); select(s.role, true, true); } }, [
+    statsEl.appendChild(h("button", { class: "stat", type: "button", "aria-label": s.killer.replace(/\*/g, "") + ". " + s.why + " Read the story.", onclick: function () { dismissHint(); select(s.role, true, true); } }, [
       i === 0 && !seenHint ? h("span", { class: "stat__hint", "aria-hidden": "true" }, [h("i", { class: "stat__ping" }), h("span", { class: "hint--long", text: "Click a card to read the story" }), h("span", { class: "hint--short", text: "Tap a card for the story" })]) : null,
       h("span", { class: "stat__src", text: role ? role.short : "" }),
-      h("span", { class: "stat__killer", text: s.killer }),
+      /* Text between *stars* is the key figure, shown in the accent colour. */
+      h("span", { class: "stat__killer" }, s.killer.split("*").map(function (t, n) { return n % 2 ? h("b", { class: "stat__num", text: t }) : t; })),
       h("span", { class: "stat__why", text: s.why }),
       h("span", { class: "stat__more" }, ["Read the story ", h("b", { text: "→" })])
     ]));

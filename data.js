@@ -29,11 +29,11 @@ window.SITE = {
   /* Timeline range (decimal years). */
   range: { start: 2019.5, end: 2028.5 },
 
-  /* Highlight reel: one card per proud moment; `killer` is the headline. role = which timeline entry it opens. */
+  /* Highlight reel: one card per proud moment; `killer` is the headline; wrap the key figure in *stars* to colour it. role = which timeline entry it opens. */
   stats: [
-    { killer: "Developed a gigabit data-acquisition pipeline from scratch", why: "It turned GalaxEye’s prototype into its first product.", role: "galaxeye" },
-    { killer: "Developed embedded software for 10,000+ devices across India", why: "The app and firmware behind Tohands’ Smart Calculator.", role: "tohands" },
-    { killer: "Designed an electronic beamforming unit: 1° precision, 4 ms updates", why: "Fast enough to hold a satellite link from a moving ship.", role: "astrome" }
+    { killer: "Developed a *gigabit* data-acquisition pipeline from scratch", why: "It turned GalaxEye’s prototype into its first product.", role: "galaxeye" },
+    { killer: "Developed embedded software for *10,000+ devices* across India", why: "The app and firmware behind Tohands’ Smart Calculator.", role: "tohands" },
+    { killer: "Designed an electronic beamforming unit: *1° precision*, *4 ms* updates", why: "Fast enough to hold a satellite link from a moving ship.", role: "astrome" }
   ],
 
   /* lane: "edu" | "work"; kind: "lead" marks leadership roles in the work lane (purple bar).   start/end: decimal years (Jun 2024 ≈ 2024.45) */
