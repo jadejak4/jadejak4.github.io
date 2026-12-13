@@ -140,7 +140,10 @@
     var main = h("div", { class: "panel__main" }, [
       h("span", { class: "eyebrow", text: "Selected role · " + r.dates + " · " + r.place }),
       h("div", null, [h("h3", { class: "panel__org", text: r.org }), h("div", { class: "panel__role", text: r.role })]),
-      h("div", { class: "story" }, [
+      /* A role with facts (GPA, rank, coursework) shows those in place of the story. */
+      r.facts ? h("div", { class: "story" }, r.facts.map(function (f) {
+        return h("div", { class: "story__block" }, [h("span", { class: "story__k", text: f.k }), h("span", { class: "story__v", text: f.v })]);
+      })) : h("div", { class: "story" }, [
         edu ? null : h("div", { class: "story__block" }, [h("span", { class: "story__k", text: "The problem" }), h("span", { class: "story__v", text: r.problem })]),
         h("div", { class: "story__block" }, [h("span", { class: "story__k", text: "What I did" }), h("span", { class: "story__v", text: r.did })]),
         h("div", { class: "story__block story__block--impact" }, [h("span", { class: "story__k", text: "Why it mattered" }), h("span", { class: "story__v", text: r.impact })])

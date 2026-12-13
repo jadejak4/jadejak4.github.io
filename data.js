@@ -222,16 +222,15 @@ window.SITE = {
       id: "manipal", lane: "edu", start: 2019.5, end: 2023.5,
       short: "Manipal · BS ECE", org: "Manipal Institute of Technology", role: "BS, Electronics & Communication Engineering · Minor, Embedded Systems",
       dates: "Jul 2019 – Jul 2023", place: "Manipal, India",
-      problem: "Build a strong base in electronics and embedded systems.",
-      did: "BS in Electronics & Communication Engineering with a minor in embedded systems; thesis on connecting EV chargers to the internet.",
-      impact: "GPA 3.85 / 4.0, rank 28 of 235 in the department.",
-      bullets: [
-        "Thesis: IoT integration of EV chargers",
-        "Coursework: operating systems, data structures and algorithms, computer architecture and organization"
+      facts: [
+        { k: "GPA", v: "3.85 / 4.0" },
+        { k: "Department rank", v: "28 of 235" },
+        { k: "Relevant coursework", v: "Operating systems, data structures and algorithms, computer architecture and organization" }
       ],
-      stack: ["C", "Embedded systems", "RTOS"],
-      flow: [], mine: [],
-      photo: { src: null, art: "pcb", caption: "" },
+      galleryLabel: "Back on campus · click to enlarge",
+      gallery: [
+        { src: "assets/img/manipal-1-guest-lecture.jpg", wide: true, ratio: "4 / 3", tag: "Guest lecture", caption: "A token of gratitude from the head of the ECE department, after my guest lecture on careers in the electronics industry.", credit: "My photo" }
+      ],
       rec: null
     }
   ],

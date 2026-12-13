@@ -355,6 +355,7 @@ blockquote.proof-embed { margin: 0; padding: 14px; border: 1px dashed var(--line
   .panel__main, .panel__side { padding: 18px; }
   .gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
   .shot--wide { grid-column: auto; }
+  .gallery:has(> .shot:only-child) { grid-auto-columns: 100%; }
   .shot--wide .shot__img { aspect-ratio: 4 / 3; }
   .panel__org { font-size: 28px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }

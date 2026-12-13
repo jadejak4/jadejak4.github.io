@@ -5,7 +5,7 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
 ## Goal and design rules
 - Audience: recruiters and hiring managers. A non-technical reader should understand it in 15 seconds: name and role, availability, timeline, highlight reel.
 - Aesthetic: a "logic analyzer" look (timeline lanes, cursor, traces), with plain-English labels so non-engineers follow it.
-- Every work role explains Problem / What I did / Why it mattered (business impact, not only tech). Education panels show only What I did / Why it mattered, with no technical detail.
+- Every work role explains Problem / What I did / Why it mattered (business impact, not only tech). Education panels have no problem block and no technical detail; a role with `facts` (Manipal: GPA, rank, coursework) shows those in place of the story.
 - Keep it simple. Do not add frameworks, bundlers or dependencies.
 
 ## File map
@@ -21,6 +21,7 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
   - `fm-1-team.jpg`: Krishna's team photo (from `assets/My Team.avif`), cropped, with a baked-in amber circle + arrow + "me!" doodle (Caveat font). Krishna is second row from the back, left of centre, in glasses.
   - `fm-2-car.jpg`, `fm-3-hockenheim.jpg`: Formula Manipal Instagram posts ClEMKrCLFL_ and CjieZlsh1sP (Hockenheimring, FS Germany 2022), credited and linked.
   - `penn-1-neurality.mp4` (5 s loop), `penn-2-robot-surface.jpg`, `penn-3-robot-balancing.jpg`: Neurality robot, from Krishna and the private course repo.
+  - `manipal-1-guest-lecture.jpg`: Krishna's photo with the ECE head of department at Manipal, after a guest lecture on careers in the electronics industry.
 - `assets/My Team.avif` is the untracked original team photo. Keep it out of git.
 
 ## Conventions
