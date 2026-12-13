@@ -13,7 +13,7 @@ window.SITE = {
   name: "Krishnapal Jadeja",
   initials: "KJ",
   title: "Embedded Firmware Engineer",
-  tagline: "Hardware or software? In undergrad I couldn’t choose. So I write the code where they meet.",
+  tagline: "Hardware or software? I couldn’t choose. So I write the code where they meet.",
   status: "Open to Summer 2027 firmware & embedded internships",
   location: "Philadelphia, PA",
   hardware: "Zynq UltraScale+ · Cortex-M4/M7 · Cortex-A53 · ESP32 · STM32",

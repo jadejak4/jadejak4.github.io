@@ -53,7 +53,7 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
 2. Resolved: removed the `[CONFIRM award wording]` tag; Formula Manipal impact keeps the award wording as written.
 3. Penn panel shows coursework only (placeholder removed). Add the GPA to its `facts` once Krishna gives the number.
 4. GalaxEye board photo caption: confirm it is the board Krishna wrote firmware for, and the chip (currently says Zynq UltraScale+ payload board; CEO post calls it AvionEye-I).
-5. Resolved: hero tagline is now "Hardware or software? In undergrad I couldn’t choose. So I write the code where they meet."
+5. Resolved: hero tagline is now "Hardware or software? I couldn’t choose. So I write the code where they meet."
 6. Recommendations: Astrome and Tohands excerpts added (Krishna approved by pushing). GalaxEye has none. Still to do: a headshot.
 7. Resolved: Krishna is fine publishing the resume PDF with the US phone number.
 8. Neurality project link is null (repo is private; photos were copied from it into `assets/img/penn-*`). Set it once the repo goes public (URL is in a comment in `data.js`).
