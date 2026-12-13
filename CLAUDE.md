@@ -22,6 +22,7 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
   - `fm-2-car.jpg`, `fm-3-hockenheim.jpg`: Formula Manipal Instagram posts ClEMKrCLFL_ and CjieZlsh1sP (Hockenheimring, FS Germany 2022), credited and linked.
   - `penn-1-neurality.mp4` (5 s loop), `penn-2-robot-surface.jpg`, `penn-3-robot-balancing.jpg`: Neurality robot, from Krishna and the private course repo.
   - `manipal-1-guest-lecture.jpg`: Krishna's photo with the ECE head of department at Manipal, after a guest lecture on careers in the electronics industry.
+  - `fm-4-telemetry-first.jpg`: Krishna's own first dashboard (2021–22). `fm-5-telemetry-today.mp4` (screen recording, cropped, audio removed) and `fm-6-telemetry-today.jpg`: the team's current dashboard, credited to https://www.formulamanipal.com/. Do not describe the current version as Krishna's work.
 - `assets/My Team.avif` is the untracked original team photo. Keep it out of git.
 
 ## Conventions

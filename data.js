@@ -252,10 +252,15 @@ window.SITE = {
     },
     {
       tag: "Formula Manipal", name: "Race-car telemetry system",
-      desc: "Live data from a Formula Student car: sensor nodes on a CAN network with round-robin scheduling, a logger and a dashboard the team used trackside.",
+      desc: "I brought this up from scratch for our Formula Student car: sensor nodes on a CAN network with round-robin scheduling, a logger and the first trackside dashboard.",
       tech: "STM32 · CAN · Zynq-7000",
       link: "https://github.com/jadejak4/Work_at_Formula_Manipal/tree/main",
-      photo: { src: null, art: "dash", caption: "Telemetry dashboard" }
+      /* A project with `shots` gets a full-width card with these side by side (same fields as gallery items). */
+      shots: [
+        { src: "assets/img/fm-4-telemetry-first.jpg", fit: "contain", tag: "Where it started · 2021–22", caption: "My first dashboard. There was no system to build on, so getting live data off the car came first and the screen stayed basic.", credit: "My screenshot" },
+        { src: "assets/img/fm-6-telemetry-today.jpg", fit: "contain", tag: "The team’s version today", caption: "What the team has since made of it: live charts, a GPS track and lap times.", credit: "Formula Manipal", url: "https://www.formulamanipal.com/" },
+        { video: "assets/img/fm-5-telemetry-today.mp4", fit: "contain", tag: "Running live", caption: "The team’s dashboard updating as data comes in.", credit: "Formula Manipal", url: "https://www.formulamanipal.com/" }
+      ]
     }
   ],
 

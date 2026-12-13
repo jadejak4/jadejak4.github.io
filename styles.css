@@ -318,7 +318,14 @@ blockquote.proof-embed { margin: 0; padding: 14px; border: 1px dashed var(--line
 .label { font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
 
 /* ---------- Projects ---------- */
-.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+.project--wide { grid-column: 1 / -1; }
+.project--wide .project__body { order: -1; padding-bottom: 0; }
+.project--wide .project__shots { padding-bottom: 18px; }
+.project__shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px 12px; padding: 18px 18px 0; }
+.project__shots .shot__img { aspect-ratio: 16 / 10; }
+.project__shots .shot__img--contain { background: #111; }
+.project__shots .shot__img video { object-fit: contain; }
 .project { border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; }
 .project__media { border-bottom: 1px solid var(--line); }
 .project__media img, .project__media .placeholder { height: 170px; width: 100%; object-fit: cover; border: 0; }

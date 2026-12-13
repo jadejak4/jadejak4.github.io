@@ -136,6 +136,34 @@
     return h("figure", { class: "figure" }, [media(photo), cap ? h("figcaption", { text: cap }) : null]);
   }
 
+  /* One captioned photo or looping clip (role galleries and project cards). */
+  function shot(g, i) {
+    /* Optional per-item framing: ratio (CSS aspect-ratio for the tile) and pos (object-position). */
+    var frame = (g.ratio ? "aspect-ratio:" + g.ratio + ";" : "");
+    var fit = g.pos ? "object-position:" + g.pos + ";" : "";
+    var tile;
+    if (g.video) {
+      /* A short looping clip that plays on its own (muted, inline), like a GIF. */
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var v = h("video", { src: g.video, muted: "", loop: "", playsinline: "", preload: "auto", "aria-label": g.caption, style: fit });
+      v.muted = true;
+      if (still) v.controls = true; else { v.autoplay = true; v.play && v.play().catch(function () {}); }
+      tile = h("div", { class: "shot__img shot__img--video" + (g.fit === "contain" ? " shot__img--contain" : ""), style: frame }, [v]);
+    } else {
+      tile = h("button", { class: "shot__img" + (g.fit === "contain" ? " shot__img--contain" : ""), type: "button", style: frame, "aria-label": "Enlarge: " + g.caption, onclick: function () { openLightbox(g); } }, [
+        h("img", { src: g.src, alt: g.caption, loading: "lazy", style: fit })
+      ]);
+    }
+    return h("figure", { class: "shot" + (g.wide ? " shot--wide" : "") }, [
+      tile,
+      h("figcaption", null, [
+        h("span", { class: "shot__tag", text: (i + 1 < 10 ? "0" : "") + (i + 1) + " · " + g.tag }),
+        h("span", { class: "shot__cap", text: g.caption }),
+        g.url ? h("a", { class: "shot__src", href: g.url, target: "_blank", rel: "noopener", text: "Source: " + g.credit + " ↗" }) : h("span", { class: "shot__src", text: g.credit })
+      ])
+    ]);
+  }
+
   function renderPanel(r) {
     var edu = r.lane === "edu";
     var panel = $("[data-panel]");
@@ -175,32 +203,7 @@
     }
     if (r.gallery && r.gallery.length) {
       sideKids.push(h("span", { class: "label", text: r.galleryLabel || "In public photos · click to enlarge" }));
-      sideKids.push(h("div", { class: "gallery" }, r.gallery.map(function (g, i) {
-        /* Optional per-item framing: ratio (CSS aspect-ratio for the tile) and pos (object-position). */
-        var frame = (g.ratio ? "aspect-ratio:" + g.ratio + ";" : "");
-        var fit = g.pos ? "object-position:" + g.pos + ";" : "";
-        var tile;
-        if (g.video) {
-          /* A short looping clip that plays on its own (muted, inline), like a GIF. */
-          var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          var v = h("video", { src: g.video, muted: "", loop: "", playsinline: "", preload: "auto", "aria-label": g.caption, style: fit });
-          v.muted = true;
-          if (still) v.controls = true; else { v.autoplay = true; v.play && v.play().catch(function () {}); }
-          tile = h("div", { class: "shot__img shot__img--video", style: frame }, [v]);
-        } else {
-          tile = h("button", { class: "shot__img" + (g.fit === "contain" ? " shot__img--contain" : ""), type: "button", style: frame, "aria-label": "Enlarge: " + g.caption, onclick: function () { openLightbox(g); } }, [
-            h("img", { src: g.src, alt: g.caption, loading: "lazy", style: fit })
-          ]);
-        }
-        return h("figure", { class: "shot" + (g.wide ? " shot--wide" : "") }, [
-          tile,
-          h("figcaption", null, [
-            h("span", { class: "shot__tag", text: (i + 1 < 10 ? "0" : "") + (i + 1) + " · " + g.tag }),
-            h("span", { class: "shot__cap", text: g.caption }),
-            g.url ? h("a", { class: "shot__src", href: g.url, target: "_blank", rel: "noopener", text: "Source: " + g.credit + " ↗" }) : h("span", { class: "shot__src", text: g.credit })
-          ])
-        ]);
-      })));
+      sideKids.push(h("div", { class: "gallery" }, r.gallery.map(shot)));
     } else {
       sideKids.push(figure(r.photo));
     }
@@ -295,8 +298,8 @@
   /* ---------- projects ---------- */
   var proj = $("[data-projects]");
   S.projects.forEach(function (p) {
-    proj.appendChild(h("article", { class: "project" }, [
-      h("div", { class: "project__media" }, [media(p.photo)]),
+    proj.appendChild(h("article", { class: "project" + (p.shots ? " project--wide" : "") }, [
+      p.shots ? h("div", { class: "project__shots" }, p.shots.map(shot)) : h("div", { class: "project__media" }, [media(p.photo)]),
       h("div", { class: "project__body" }, [
         h("span", { class: "project__tag", text: p.tag }),
         h("h3", { class: "project__name", text: p.name }),
