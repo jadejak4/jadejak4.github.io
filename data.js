@@ -191,11 +191,13 @@ window.SITE = {
       id: "ta", lane: "work", kind: "lead", start: 2026.6, end: 2027.0,
       short: "TA", org: "University of Pennsylvania", role: "Teaching Assistant, ESE 5180 · IoT Wireless, Security & Scaling",
       dates: "Aug 2026 – present", place: "Philadelphia, PA",
-      facts: [
-        { k: "The course", v: "Designing and building hardware prototypes for products, and designing the systems to scale them." },
-        { k: "Why it mattered", v: "Selected as a TA in my first semester at Penn." }
+      facts: [],
+      bulletsLabel: "What I did",
+      bullets: [
+        "Helped the instructor with grading",
+        "Migrated the course labs to the ST NUCLEO-WL55JC LoRa board"
       ],
-      bullets: [],
+      chipsLabel: "Tech stack",
       stack: ["LoRa", "FUOTA over LoRaWAN", "LoRa handshaking", "Zephyr"],
       flow: [], mine: [],
       galleryLabel: "The class · click to enlarge",

@@ -189,6 +189,7 @@
       /* No bullets: the chips stand alone as the tech stack. */
       edu ? null : h("span", { class: "label", text: r.bulletsLabel || (r.bullets.length ? "Technical detail" : "Tech stack") }),
       edu || !r.bullets.length ? null : h("ul", { class: "bullets" }, r.bullets.map(function (b, i) { return h("li", null, [h("span", { text: "0" + (i + 1) }), b]); })),
+      r.chipsLabel ? h("span", { class: "label", text: r.chipsLabel }) : null,
       edu || !r.stack.length ? null : h("div", { class: "chips" }, r.stack.map(function (t) { return h("span", { class: "chip", text: t }); }))
     ]);
 
