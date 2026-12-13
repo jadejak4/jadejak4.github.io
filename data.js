@@ -264,7 +264,7 @@ window.SITE = {
       shots: [
         { src: "assets/img/fm-4-telemetry-first.jpg", fit: "contain", tag: "Where it started · 2021–22", caption: "My first dashboard. There was no system to build on, so getting live data off the car came first.", credit: "My screenshot" },
         { src: "assets/img/fm-6-telemetry-today.jpg", fit: "contain", tag: "The team’s version today", caption: "What the team has since made of it: live charts, a GPS track and lap times.", credit: "Formula Manipal", url: "https://www.formulamanipal.com/" },
-        { video: "assets/img/fm-5-telemetry-today.mp4", fit: "contain", tag: "Running live", caption: "The team’s dashboard updating as data comes in.", credit: "Formula Manipal", url: "https://www.formulamanipal.com/" }
+        { video: "assets/img/fm-5-telemetry-today.mp4", fit: "contain", wide: true, ratio: "726 / 454", tag: "Running live", caption: "The team’s dashboard updating as data comes in. Click for full screen.", credit: "Formula Manipal", url: "https://www.formulamanipal.com/" }
       ]
     }
   ],

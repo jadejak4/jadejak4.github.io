@@ -149,6 +149,11 @@
       var v = h("video", { src: g.video, muted: "", loop: "", playsinline: "", preload: "auto", "aria-label": g.caption, style: fit });
       v.muted = true;
       if (still) v.controls = true; else { v.autoplay = true; v.play && v.play().catch(function () {}); }
+      /* Click or tap to watch full screen. */
+      v.addEventListener("click", function () {
+        var go = v.requestFullscreen || v.webkitEnterFullscreen;
+        if (go) go.call(v);
+      });
       tile = h("div", { class: "shot__img shot__img--video" + (g.fit === "contain" ? " shot__img--contain" : ""), style: frame }, [v]);
     } else {
       tile = h("button", { class: "shot__img" + (g.fit === "contain" ? " shot__img--contain" : ""), type: "button", style: frame, "aria-label": "Enlarge: " + g.caption, onclick: function () { openLightbox(g); } }, [
