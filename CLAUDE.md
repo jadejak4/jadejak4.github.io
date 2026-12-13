@@ -35,7 +35,7 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
 - At 760px and below, the timeline becomes a vertical list. Check phone width after any timeline change.
 - Deep links: `#role-<id>` (e.g. `#role-galaxeye`).
 - Theme: `data-theme` on `<html>`, stored in localStorage `kj-theme`, set by an inline pre-paint script. Dark `#0B0E0F` with amber `#FFB547` and teal `#5EEAD4`. Light `#F3F5F4` with `#B45309` and `#0F766E`. Fonts: Bricolage Grotesque and Martian Mono.
-- Highlight-reel cards each open with a `killer` line (what Krishna did), above the number. Krishna confirmed the gigabit data-acquisition pipeline claim for GalaxEye.
+- Highlight-reel cards have no big numbers: the `killer` line (what Krishna did) is the headline, with one `why` line. Cards: GalaxEye, Tohands (10,000+ devices), Astrome. Krishna confirmed the gigabit data-acquisition pipeline claim for GalaxEye.
 - Highlight-reel hint uses sessionStorage `kj-hint`.
 - "How it works" flow diagrams are archived: `showFlow: false` in `data.js` hides them on every role; the `flow`/`mine` data is kept.
 - Each role in `data.js` has: id, dates (decimal start/end), problem/did/why text, bullets, chips, flow, art key or media, optional proofs, optional gallery (shown in the panel's right column instead of the illustration), `rec`.
