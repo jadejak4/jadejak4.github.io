@@ -155,14 +155,14 @@ window.SITE = {
       id: "fm", lane: "work", kind: "lead", start: 2020.1, end: 2022.62,
       short: "Formula Manipal", org: "Formula Manipal", role: "Electronics & Controls Head (2021–22) · Electronics Engineer (2020–22)",
       dates: "Feb 2020 – Aug 2022", place: "Manipal, India",
-      problem: "A student race team needs reliable electronics and live data from the car to compete internationally.",
-      did: "Led the 11-person electronics team and built the car’s wiring harness, safety shutdown circuits and CAN data-acquisition system with telemetry.",
-      impact: "Competed at Formula Student Germany 2022; awards include the Ather Energy Software Award (Vehicle Tech) and the Engineering Design Event at Formula Bharat E 2021.",
+      problem: "A race car needs reliable electronics and live data to compete internationally.",
+      did: "Led the 11-person team that built the car’s electronics.",
+      impact: "Competed at Formula Student Germany 2022. Awards include the Ather Energy Software Award (Vehicle Tech) and the Engineering Design Event at Formula Bharat E 2021.",
       bullets: [
-        "CAN data-acquisition system from scratch, with round-robin scheduling between nodes and live telemetry",
-        "Wiring harness for a CBR 600 RR engine and MoTeC M400 ECU, plus safety circuits and the shutdown system",
-        "Two-layer power-management and breakout PCBs in Eagle, schematic to layout",
-        "Led training for junior members and coordinated manufacturing with the mechanical teams"
+        "CAN data acquisition from scratch: round-robin nodes, live telemetry",
+        "Wiring harness (CBR 600 RR engine, MoTeC M400 ECU), safety and shutdown circuits",
+        "Two-layer power and breakout PCBs in Eagle",
+        "Trained juniors; coordinated manufacturing with mechanical teams"
       ],
       stack: ["STM32", "CAN", "Zynq-7000", "MoTeC M400", "Eagle PCB"],
       flow: ["Car sensors", "Sensor nodes", "Car network (CAN)", "Data logger", "Live dashboard"],
