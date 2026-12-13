@@ -77,13 +77,14 @@ window.SITE = {
       id: "tohands", lane: "work", start: 2025.78, end: 2026.55,
       short: "Tohands", org: "Tohands", role: "Embedded Systems Engineer",
       dates: "Oct 2025 – Jul 2026", place: "India",
-      /* No problem/why story here, only the list. */
-      facts: [],
+      facts: [
+        { k: "The product", v: "A smart calculator and app for India’s small and medium retailers: billing, inventory, dues and online payments in one place." }
+      ],
       bulletsLabel: "What I did",
       bullets: [
+        "Field devices showed erratic battery readings, so I built a C++ polynomial regression model from our testbench data. No current sensor needed",
         "Redesigned over-the-air updates, cutting update size by 85%",
-        "Maintained the touchscreen app and firmware for a device with 10,000+ units shipped, fixing crashes",
-        "Wrote a C++ battery-level estimator that needs no current sensor",
+        "Maintained the touchscreen app and firmware across 10,000+ shipped units, fixing crashes",
         "Built analytics and A/B testing to track deployed devices"
       ],
       stack: ["C++", "LVGL", "OTA", "A/B testing", "Analytics"],
@@ -231,7 +232,7 @@ window.SITE = {
       facts: [
         { k: "GPA", v: "3.85 / 4.0" },
         { k: "Department rank", v: "28 of 235" },
-        { k: "Relevant coursework", v: "Operating systems, data structures and algorithms, computer architecture and organization" }
+        { k: "Relevant coursework", v: ["Operating Systems", "Data Structures and Algorithms", "Computer Architecture and Organization"] }
       ],
       galleryLabel: "Back on campus · click to enlarge",
       gallery: [
