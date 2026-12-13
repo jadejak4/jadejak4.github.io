@@ -100,6 +100,7 @@
       }, [r.short]));
     });
     lanesEl.appendChild(lane);
+    if (L.key === "work") lane.appendChild(h("span", { class: "bar-hint", "aria-hidden": "true", style: "left:" + pct(byId("galaxeye").start), text: "Click a bar to open it" }));
   });
 
   /* ---------- phone list (newest first) ---------- */
@@ -131,6 +132,7 @@
   }
 
   function renderPanel(r) {
+    var edu = r.lane === "edu";
     var panel = $("[data-panel]");
     panel.innerHTML = "";
     panel.style.animation = "none"; void panel.offsetWidth; panel.style.animation = "";
@@ -139,13 +141,13 @@
       h("span", { class: "eyebrow", text: "Selected role · " + r.dates + " · " + r.place }),
       h("div", null, [h("h3", { class: "panel__org", text: r.org }), h("div", { class: "panel__role", text: r.role })]),
       h("div", { class: "story" }, [
-        h("div", { class: "story__block" }, [h("span", { class: "story__k", text: "The problem" }), h("span", { class: "story__v", text: r.problem })]),
+        edu ? null : h("div", { class: "story__block" }, [h("span", { class: "story__k", text: "The problem" }), h("span", { class: "story__v", text: r.problem })]),
         h("div", { class: "story__block" }, [h("span", { class: "story__k", text: "What I did" }), h("span", { class: "story__v", text: r.did })]),
         h("div", { class: "story__block story__block--impact" }, [h("span", { class: "story__k", text: "Why it mattered" }), h("span", { class: "story__v", text: r.impact })])
       ]),
-      h("span", { class: "label", text: "Technical detail · for engineers" }),
-      h("ul", { class: "bullets" }, r.bullets.map(function (b, i) { return h("li", null, [h("span", { text: "0" + (i + 1) }), b]); })),
-      h("div", { class: "chips" }, r.stack.map(function (t) { return h("span", { class: "chip", text: t }); }))
+      edu ? null : h("span", { class: "label", text: "Technical detail" }),
+      edu ? null : h("ul", { class: "bullets" }, r.bullets.map(function (b, i) { return h("li", null, [h("span", { text: "0" + (i + 1) }), b]); })),
+      edu ? null : h("div", { class: "chips" }, r.stack.map(function (t) { return h("span", { class: "chip", text: t }); }))
     ]);
 
     var sideKids = [];
@@ -262,6 +264,7 @@
   /* ---------- selection ---------- */
   function select(id, scroll, flash) {
     var r = byId(id); if (!r) return;
+    var barHint = $(".bar-hint"); if (barHint) barHint.remove();
     $$("[data-role]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-role") === id ? "true" : "false"); });
     var cur = $("[data-cursor]");
     cur.hidden = false; $("[data-panel]").hidden = false;

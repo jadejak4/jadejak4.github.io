@@ -5,7 +5,7 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
 ## Goal and design rules
 - Audience: recruiters and hiring managers. A non-technical reader should understand it in 15 seconds: name and role, availability, timeline, highlight reel.
 - Aesthetic: a "logic analyzer" look (timeline lanes, cursor, traces), with plain-English labels so non-engineers follow it.
-- Every role explains Problem / What I did / Why it mattered (business impact, not only tech).
+- Every work role explains Problem / What I did / Why it mattered (business impact, not only tech). Education panels show only What I did / Why it mattered, with no technical detail.
 - Keep it simple. Do not add frameworks, bundlers or dependencies.
 
 ## File map
@@ -26,6 +26,7 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
 ## Conventions
 - Page order: hero, career timeline + role panel, highlight reel, projects, skills, contact. On load **no role is selected** (no panel, no cursor). A bar click, highlight card click or `#role-<id>` deep link opens a role.
 - Role panel is two columns: story on the left; gallery (or illustration), proofs, link and rec card on the right.
+- Lane colours: education pink, work teal, leadership purple, with a legend above the timeline. Bars are filled, a "Click a bar" hint shows until a role opens, and phone rows have an arrow (visitors did not realise bars were clickable).
 - Timeline bars are placed by decimal year (axis 2019.5 to 2028.5), two lanes: Education / Work & leadership. Leadership roles (Formula Manipal, TA) sit in the work lane with `kind: "lead"` (purple bar). Bars in one lane must not overlap. Cereble was removed on purpose. Bars have min-width 68px, so keep short labels (e.g. "TA", not "Teaching Assistant").
 - At 760px and below, the timeline becomes a vertical list. Check phone width after any timeline change.
 - Deep links: `#role-<id>` (e.g. `#role-galaxeye`).
@@ -49,12 +50,12 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
 4. GalaxEye board photo caption: confirm it is the board Krishna wrote firmware for, and the chip (currently says Zynq UltraScale+ payload board; CEO post calls it AvionEye-I).
 5. Resolved: hero tagline is now "I write the code that brings hardware to life, from a radar on a drone to 7,000+ EV chargers."
 6. Recommendations: Astrome and Tohands excerpts added (Krishna approved by pushing). GalaxEye has none. Still to do: a headshot.
-7. Resume PDF in `assets/` contains Krishna's US phone number and is public in the repo. Replace with a version without it, or confirm he is fine publishing it.
+7. Resolved: Krishna is fine publishing the resume PDF with the US phone number.
 8. Neurality project link is null (repo is private; photos were copied from it into `assets/img/penn-*`). Set it once the repo goes public (URL is in a comment in `data.js`).
 9. Parked: Statiq QA/QC tool (mobile app plus ESP32 over Bluetooth); possible animated GigaSat-on-a-ship artifact (line-of-sight link to a satellite).
 10. Highlight reel layout: Krishna will sketch a new arrangement of the card sentences. Wait for the drawing.
-11. Penn/Neurality credits say "My photo"/"My video"; it is a team project, so ask whether to credit "Team Neurality".
-12. Confirm the Google Drive robot-video folder is shared as "Anyone with the link".
+11. Waiting: Krishna will give more photos with the Neurality team; settle the photo credit then.
+12. Resolved: the Google Drive robot-video folder is viewable by anyone.
 13. GigaSat caption says Krishna "designed the antenna control unit that steers its beam". It does not claim the unit ships in the product (the role text calls it a proof of concept). Strengthen only if Krishna confirms.
 14. Team photo credit is "My photo"; confirm who took it.
 
