@@ -43,31 +43,32 @@ window.SITE = {
       id: "galaxeye", lane: "work", start: 2024.45, end: 2025.78,
       short: "GalaxEye Space", org: "GalaxEye Space", role: "Embedded Firmware Engineer",
       dates: "Jun 2024 – Oct 2025", place: "Bengaluru, India",
-      problem: "GalaxEye was building its first hardware product with ideaForge: a radar payload whose prototype couldn’t store data as fast as the radar produced it. The plan was to add a faster SSD, but the real bottleneck was how fast the firmware could write over PCIe.",
-      did: "Owned the payload’s software stack end to end (board support, drivers and applications) and led bring-up of its custom Zynq board across hardware revisions.",
-      impact: "8× faster data writes kept up with the radar at under 1% data loss, improved image quality and turned the prototype into GalaxEye’s first product.",
+      problem: "GalaxEye’s radar prototype couldn’t save data fast enough. The fix wasn’t a faster SSD, but faster firmware writes over PCIe.",
+      did: "Owned the payload’s software end to end and led bring-up of its custom Zynq board.",
+      impact: "8× faster writes and under 1% data loss turned the prototype into GalaxEye’s first product.",
       bullets: [
-        "Raised PCIe write throughput 8× to keep pace with the SAR data-acquisition pipeline",
-        "Ran SAR compression on the board with ARM NEON intrinsics: over 30× for real-time streaming over a limited downlink",
-        "Built an automated hardware-in-the-loop test jig on a self-hosted GitHub Actions runner, cutting manual testing time by ~20%",
-        "Custom Linux BSP (Petalinux / Yocto) for the Zynq UltraScale+ MPSoC, plus a multi-process userspace app for payload communication"
+        "SAR compression over 30× (ARM NEON) for real-time downlink",
+        "Hardware-in-the-loop test jig: ~20% less manual testing",
+        "Custom Linux BSP (Petalinux / Yocto) and payload app"
       ],
-      stack: ["Zynq UltraScale+", "Petalinux / Yocto", "C / C++", "PCIe", "ARM NEON", "GitHub Actions HIL"],
+      stack: [],
       flow: ["Radar receiver", "Data capture", "Storage writes (PCIe)", "Compression", "Onboard Linux", "Downlink"],
       mine: [1, 2, 3, 4],
       photo: { src: null, art: "sar", caption: "Drone-mounted SAR payload (illustration)" },
       /* Photos shown in the right column of the role panel. Click a photo to enlarge it. */
-      galleryLabel: "Prototype to product · in public photos",
+      galleryLabel: "Prototype → product",
+      /* steps: show the photos as a numbered top-to-bottom sequence. */
+      steps: true,
       gallery: [
-        { src: "assets/img/galaxeye-1-prototype.jpg", tag: "Before · Aug 2023", caption: "The prototype I inherited: India’s first private aerial SAR, a large box flown on a heavy drone.", credit: "GalaxEye on LinkedIn",
+        { src: "assets/img/galaxeye-1-prototype.jpg", tag: "Prototype · Aug 2023", caption: "What I inherited: India’s first private aerial SAR, big and heavy.", credit: "GalaxEye on LinkedIn",
           url: "https://www.linkedin.com/posts/first-drone-sar-of-india-built-by-galaxeye-ugcPost-7097924699170471937-ANCJ/" },
-        { src: "assets/img/galaxeye-2-board.jpg", tag: "The board · Feb 2025", caption: "The custom Zynq UltraScale+ payload board I brought up and wrote the firmware for (blurred by GalaxEye).", credit: "Suyash Singh, GalaxEye CEO, on X",
+        { src: "assets/img/galaxeye-2-board.jpg", tag: "My board · Feb 2025", caption: "I brought it up and wrote its firmware.", credit: "Suyash Singh, GalaxEye CEO, on X",
           url: "https://x.com/thesuyashsingh/status/1895504065377050665" },
-        { src: "assets/img/galaxeye-3-product.jpg", tag: "After · Feb 2025", caption: "The productised drone SAR, built with ideaForge and shown at Aero India 2025.", credit: "Suyash Singh on X",
+        { src: "assets/img/galaxeye-3-product.jpg", tag: "Product · Feb 2025", caption: "Built with ideaForge, shown at Aero India 2025.", credit: "Suyash Singh on X",
           url: "https://x.com/thesuyashsingh/status/1889892142379880722" },
-        { src: "assets/img/galaxeye-4-sar-image.jpg", tag: "Its output · Apr 2025", caption: "A radar image captured by the payload.", credit: "Suyash Singh on X",
+        { src: "assets/img/galaxeye-4-sar-image.jpg", tag: "What it sees · Apr 2025", caption: "A radar image captured by the payload.", credit: "Suyash Singh on X",
           url: "https://x.com/thesuyashsingh/status/1907424569377350051" },
-        { src: "assets/img/galaxeye-5-ideaforge.jpg", fit: "contain", tag: "In the catalogue", caption: "Listed as the SAR payload option for ideaForge’s NETRA 5 drone.", credit: "ideaForge",
+        { src: "assets/img/galaxeye-5-ideaforge.jpg", fit: "contain", tag: "In the catalogue", caption: "A payload option for ideaForge’s NETRA 5 drone.", credit: "ideaForge",
           url: "https://ideaforgetech.com/security-and-surveillance/netra5" }
       ],
       rec: null

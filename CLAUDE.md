@@ -37,6 +37,7 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
 - Highlight-reel hint uses sessionStorage `kj-hint`.
 - "How it works" flow diagrams are archived: `showFlow: false` in `data.js` hides them on every role; the `flow`/`mine` data is kept.
 - Each role in `data.js` has: id, dates (decimal start/end), problem/did/why text, bullets, chips, flow, art key or media, optional proofs, optional gallery (shown in the panel's right column instead of the illustration), `rec`.
+- Recruiters have under 10 seconds: keep panel copy short and do not repeat a fact across story, bullets and chips. A role with `steps: true` (GalaxEye) shows its photos as a top-to-bottom sequence with arrows.
 - Gallery items: `{ src | video, tag, caption, credit, url?, wide?, ratio?, pos? }`. `video` = a short mp4 that autoplays muted and loops like a GIF (Penn/Neurality). `ratio` sets the tile aspect, `pos` the crop focus. A role's `link: { label, url }` adds a link under the panel (Penn: Google Drive robot videos).
 - `rec` = `{ quote, name, title, profile, url }`, rendered as the "What my manager said" card. Filled for Astrome (Mohith K Parihar) and Tohands (Sharanjeet Singh Mago), excerpted from Krishna's LinkedIn recommendations. GalaxEye has none.
 - Public contact email is **jadejak4@gmail.com** (not the Penn address). Keep it that way everywhere.

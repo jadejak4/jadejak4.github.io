@@ -183,7 +183,7 @@
       ]),
       edu ? null : h("span", { class: "label", text: "Technical detail" }),
       edu ? null : h("ul", { class: "bullets" }, r.bullets.map(function (b, i) { return h("li", null, [h("span", { text: "0" + (i + 1) }), b]); })),
-      edu ? null : h("div", { class: "chips" }, r.stack.map(function (t) { return h("span", { class: "chip", text: t }); }))
+      edu || !r.stack.length ? null : h("div", { class: "chips" }, r.stack.map(function (t) { return h("span", { class: "chip", text: t }); }))
     ]);
 
     var sideKids = [];
@@ -203,7 +203,7 @@
     }
     if (r.gallery && r.gallery.length) {
       sideKids.push(h("span", { class: "label", text: r.galleryLabel || "In public photos · click to enlarge" }));
-      sideKids.push(h("div", { class: "gallery" }, r.gallery.map(shot)));
+      sideKids.push(h("div", { class: "gallery" + (r.steps ? " gallery--steps" : "") }, r.gallery.map(shot)));
     } else {
       sideKids.push(figure(r.photo));
     }

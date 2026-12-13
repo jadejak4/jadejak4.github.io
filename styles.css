@@ -299,6 +299,11 @@ blockquote.proof-embed { margin: 0; padding: 14px; border: 1px dashed var(--line
 .shot__img img, .shot__img video { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; display: block; }
 .shot__img--video { cursor: default; }
 .shot--wide { grid-column: 1 / -1; }
+/* Step sequence: one column, photo left, arrow down to the next. */
+.gallery.gallery--steps { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-auto-columns: auto; gap: 28px; overflow: visible; }
+.gallery--steps .shot { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 14px; align-items: center; position: relative; }
+.gallery--steps .shot:not(:last-child)::after { content: "↓"; position: absolute; left: 19%; top: 100%; transform: translateX(-50%); line-height: 28px; font-size: 20px; font-weight: 700; color: var(--accent-text); }
+.gallery--steps .shot__cap { font-size: 16px; color: var(--text); }
 .shot--wide .shot__img { aspect-ratio: 91 / 54; }
 .shot__img--contain { background: #fff; }
 .shot__img--contain img { object-fit: contain; }
