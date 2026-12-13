@@ -185,18 +185,19 @@ window.SITE = {
     },
     {
       id: "ta", lane: "work", kind: "lead", start: 2026.6, end: 2027.0,
-      short: "TA", org: "University of Pennsylvania", role: "Teaching Assistant, ESE 5180 · Grader, Wharton MGMT 2670",
+      short: "TA", org: "University of Pennsylvania", role: "Teaching Assistant, ESE 5180 · IoT Wireless, Security & Scaling",
       dates: "Aug 2026 – present", place: "Philadelphia, PA",
-      problem: "Graduate students learning IoT need hands-on help with wireless, security and scaling.",
-      did: "Teaching assistant for ESE 5180 (IoT Wireless, Security & Scaling); grader for Wharton’s MGMT 2670.",
-      impact: "Selected as a TA in my first semester at Penn.",
-      bullets: [
-        "TA for ESE 5180: IoT Wireless, Security & Scaling",
-        "Grader for MGMT 2670 at The Wharton School (Sep – Oct 2026)"
+      facts: [
+        { k: "The course", v: "Designing and building hardware prototypes for products, and designing the systems to scale them." },
+        { k: "Why it mattered", v: "Selected as a TA in my first semester at Penn." }
       ],
-      stack: ["IoT", "Wireless", "Security"],
+      bullets: [],
+      stack: ["LoRa", "FUOTA over LoRaWAN", "LoRa handshaking", "Zephyr"],
       flow: [], mine: [],
-      photo: { src: null, art: "pcb", caption: "" },
+      galleryLabel: "The class · click to enlarge",
+      gallery: [
+        { src: "assets/img/penn-4-ese5180-class.jpg", wide: true, ratio: "2000 / 647", tag: "ESE 5180", caption: "The class at pitches and demos.", credit: "Class photo" }
+      ],
       rec: null
     },
     {
