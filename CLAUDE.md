@@ -23,7 +23,7 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
   - `penn-1-neurality.mp4` (5 s loop), `penn-2-robot-surface.jpg`, `penn-3-robot-balancing.jpg`: Neurality robot, from Krishna and the private course repo.
   - `manipal-1-guest-lecture.jpg`: Krishna's photo with the ECE head of department at Manipal, after a guest lecture on careers in the electronics industry.
   - `fm-4-telemetry-first.jpg`: Krishna's own first dashboard (2021–22). `fm-5-telemetry-today.mp4` (screen recording, cropped, audio removed) and `fm-6-telemetry-today.jpg`: the team's current dashboard, credited to https://www.formulamanipal.com/. Do not describe the current version as Krishna's work.
-  - `tohands-1-shark-tank.jpg`: Tohands team on Shark Tank India (supplied by Krishna; original source link still to get). Krishna had not joined then; do not suggest they are in it.
+  - `tohands-2-smart-calculator.jpg`: Tohands product image (supplied by Krishna as `print.avif`), credited to Tohands. The Shark Tank photo and the 85% highlight card were removed on purpose.
   - `penn-4-ese5180-class.jpg`: ESE 5180 class group photo (from `~/ESE5180/ese5180_class.png`). The Wharton grader role was removed from the site on purpose.
 - `assets/My Team.avif` is the untracked original team photo. Keep it out of git.
 

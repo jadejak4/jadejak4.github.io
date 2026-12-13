@@ -154,7 +154,7 @@
         h("img", { src: g.src, alt: g.caption, loading: "lazy", style: fit })
       ]);
     }
-    return h("figure", { class: "shot" + (g.wide ? " shot--wide" : "") }, [
+    return h("figure", { class: "shot" + (g.wide ? " shot--wide" : "") + (g.tall ? " shot--tall" : "") }, [
       tile,
       h("figcaption", null, [
         h("span", { class: "shot__tag", text: (i + 1 < 10 ? "0" : "") + (i + 1) + " · " + g.tag }),
@@ -174,7 +174,7 @@
       h("span", { class: "eyebrow", text: "Selected role · " + r.dates + " · " + r.place }),
       h("div", null, [h("h3", { class: "panel__org", text: r.org }), h("div", { class: "panel__role", text: r.role })]),
       /* A role with facts (GPA, rank, coursework) shows those in place of the story. */
-      r.facts ? h("div", { class: "story" }, r.facts.map(function (f) {
+      r.facts && !r.facts.length ? null : r.facts ? h("div", { class: "story" }, r.facts.map(function (f) {
         return h("div", { class: "story__block" }, [h("span", { class: "story__k", text: f.k }), h("span", { class: "story__v", text: f.v })]);
       })) : h("div", { class: "story" }, [
         edu ? null : h("div", { class: "story__block" }, [h("span", { class: "story__k", text: "The problem" }), h("span", { class: "story__v", text: r.problem })]),

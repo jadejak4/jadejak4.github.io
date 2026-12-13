@@ -32,7 +32,6 @@ window.SITE = {
   /* Highlight reel: first-person, one card per proud moment. role = which timeline entry it opens. */
   stats: [
     { value: "8×", label: "I made the radar’s data writes 8× faster", why: "That fix turned GalaxEye’s prototype into its first product.", role: "galaxeye" },
-    { value: "85%", label: "I shrank firmware updates by 85%", why: "On a consumer device with 10,000+ units in the field.", role: "tohands" },
     { value: "7,000+", label: "My firmware put 7,000+ EV chargers online", why: "One network over GSM, Wi-Fi and Ethernet.", role: "statiq" },
     { value: "4 ms", label: "I steered antenna beams every 4 ms, within 1°", why: "Fast enough to hold a satellite link from a moving ship.", role: "astrome" }
   ],
@@ -77,22 +76,22 @@ window.SITE = {
       id: "tohands", lane: "work", start: 2025.78, end: 2026.55,
       short: "Tohands", org: "Tohands", role: "Embedded Systems Engineer",
       dates: "Oct 2025 – Jul 2026", place: "India",
-      problem: "A consumer device with 10,000+ units in the field needed smaller updates, an accurate battery level without a current sensor, and fewer crashes.",
-      did: "Redesigned the over-the-air update process, wrote an adaptive battery estimator in C++, built analytics and A/B testing, and maintained the touchscreen app.",
-      impact: "Firmware updates 85% smaller across 10,000+ shipped devices, and a battery reading that works without extra hardware.",
+      /* No problem/why story here, only the list. */
+      facts: [],
+      bulletsLabel: "What I did",
       bullets: [
-        "Redesigned the OTA update workflow, cutting update size by 85%",
-        "Adaptive C++ algorithm that estimates battery state of charge without current-sensor input",
-        "Analytics pipeline and A/B testing system tracking behaviour across 10,000+ deployed devices",
-        "Fixed concurrency and memory-corruption crashes; maintained the LVGL-based HMI codebase"
+        "Redesigned over-the-air updates, cutting update size by 85%",
+        "Maintained the touchscreen app and firmware for a device with 10,000+ units shipped, fixing crashes",
+        "Wrote a C++ battery-level estimator that needs no current sensor",
+        "Built analytics and A/B testing to track deployed devices"
       ],
       stack: ["C++", "LVGL", "OTA", "A/B testing", "Analytics"],
       flow: ["Battery voltage", "Adaptive estimator", "Battery %", "Device screen"],
       mine: [1, 2],
       photo: { src: null, art: "battery", caption: "Battery estimation without a current sensor (illustration)" },
-      galleryLabel: "The company · click to enlarge",
+      galleryLabel: "The product · click to enlarge",
       gallery: [
-        { src: "assets/img/tohands-1-shark-tank.jpg", wide: true, ratio: "3 / 2", tag: "Shark Tank India", caption: "Tohands and its smart calculator on Shark Tank India, which backed the company before I joined.", credit: "Shark Tank India" }
+        { src: "assets/img/tohands-2-smart-calculator.jpg", wide: true, tall: true, ratio: "5 / 6", tag: "Smart Calculator", caption: "The device whose app and firmware I worked on, here printing a bill.", credit: "Tohands" }
       ],
       rec: {
         quote: "He takes the time to explore different system designs and identify the best solution for a given problem… a great overall engineer who is capable of thinking through complex problems and finding effective solutions.",
