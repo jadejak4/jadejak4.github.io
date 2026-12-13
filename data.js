@@ -42,15 +42,16 @@ window.SITE = {
       id: "galaxeye", lane: "work", start: 2024.45, end: 2025.78,
       short: "GalaxEye Space", org: "GalaxEye Space", role: "Embedded Firmware Engineer",
       dates: "Jun 2024 – Oct 2025", place: "Bengaluru, India",
-      problem: "GalaxEye’s radar prototype couldn’t save data fast enough. The fix wasn’t a faster SSD, but faster firmware writes over PCIe.",
-      did: "Owned the payload’s software end to end and led bring-up of its custom Zynq board.",
-      impact: "8× faster writes and under 1% data loss turned the prototype into GalaxEye’s first product.",
+      problem: "GalaxEye was building its first hardware product with ideaForge: a radar payload whose prototype couldn’t store data as fast as the radar produced it. The plan was to add a faster SSD, but the real bottleneck was in the software writing the data over PCIe.",
+      did: "Wrote a multi-threaded receiver, owned the payload’s software stack end to end (board support, drivers and applications) and led bring-up of its custom Zynq board across hardware revisions.",
+      impact: "8× faster data writes kept up with the radar at under 1% data loss, improved image quality and turned the prototype into GalaxEye’s first product.",
       bullets: [
-        "SAR compression over 30× (ARM NEON) for real-time downlink",
-        "Hardware-in-the-loop test jig: ~20% less manual testing",
-        "Custom Linux BSP (Petalinux / Yocto) and payload app"
+        "Raised PCIe write throughput 8× to keep pace with the SAR data-acquisition pipeline",
+        "Ran SAR compression on the board with ARM NEON intrinsics: over 30× for real-time streaming over a limited downlink",
+        "Built an automated hardware-in-the-loop test jig on a self-hosted GitHub Actions runner, cutting manual testing time by ~20%",
+        "Custom Linux BSP (Petalinux / Yocto) for the Zynq UltraScale+ MPSoC, plus a multi-process userspace app for payload communication"
       ],
-      stack: [],
+      stack: ["Zynq UltraScale+", "Petalinux / Yocto", "C / C++", "PCIe", "ARM NEON", "GitHub Actions HIL"],
       flow: ["Radar receiver", "Data capture", "Storage writes (PCIe)", "Compression", "Onboard Linux", "Downlink"],
       mine: [1, 2, 3, 4],
       photo: { src: null, art: "sar", caption: "Drone-mounted SAR payload (illustration)" },
