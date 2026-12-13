@@ -31,9 +31,9 @@ window.SITE = {
 
   /* Highlight reel: first-person, one card per proud moment. role = which timeline entry it opens. */
   stats: [
-    { value: "8×", label: "I made the radar’s data writes 8× faster", why: "That fix turned GalaxEye’s prototype into its first product.", role: "galaxeye" },
-    { value: "7,000+", label: "My firmware put 7,000+ EV chargers online", why: "One network over GSM, Wi-Fi and Ethernet.", role: "statiq" },
-    { value: "4 ms", label: "I steered antenna beams every 4 ms, within 1°", why: "Fast enough to hold a satellite link from a moving ship.", role: "astrome" }
+    { killer: "Developed a gigabit data-acquisition pipeline from scratch", value: "8×", label: "I made the radar’s data writes 8× faster", why: "That fix turned GalaxEye’s prototype into its first product.", role: "galaxeye" },
+    { killer: "Built the charger-to-server data pipeline on the OCPP standard", value: "7,000+", label: "My firmware put 7,000+ EV chargers online", why: "One network over GSM, Wi-Fi and Ethernet.", role: "statiq" },
+    { killer: "Designed a satellite antenna’s beam-steering unit from scratch", value: "4 ms", label: "I steered antenna beams every 4 ms, within 1°", why: "Fast enough to hold a satellite link from a moving ship.", role: "astrome" }
   ],
 
   /* lane: "edu" | "work"; kind: "lead" marks leadership roles in the work lane (purple bar).   start/end: decimal years (Jun 2024 ≈ 2024.45) */
