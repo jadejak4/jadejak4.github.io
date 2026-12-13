@@ -236,6 +236,8 @@ h1, h2, h3 { margin: 0; line-height: 1.05; }
 .story__block { display: flex; flex-direction: column; gap: 4px; }
 .story__k { font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
 .story__v { font-size: 17px; }
+.story__list { margin: 0; padding-left: 20px; }
+.story__list li::marker { color: var(--accent-text); }
 .story__block--impact { border-left: 3px solid var(--accent); padding-left: 12px; }
 .story__block--impact .story__k { color: var(--accent-text); }
 .story__block--impact .story__v { font-size: 18px; font-weight: 700; line-height: 1.45; }

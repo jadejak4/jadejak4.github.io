@@ -179,7 +179,8 @@
       h("div", null, [h("h3", { class: "panel__org", text: r.org }), h("div", { class: "panel__role", text: r.role })]),
       /* A role with facts (GPA, rank, coursework) shows those in place of the story. */
       r.facts && !r.facts.length ? null : r.facts ? h("div", { class: "story" }, r.facts.map(function (f) {
-        return h("div", { class: "story__block" }, [h("span", { class: "story__k", text: f.k }), h("span", { class: "story__v", text: f.v })]);
+        return h("div", { class: "story__block" }, [h("span", { class: "story__k", text: f.k }), /* A list value renders as bullets. */
+          Array.isArray(f.v) ? h("ul", { class: "story__v story__list" }, f.v.map(function (x) { return h("li", { text: x }); })) : h("span", { class: "story__v", text: f.v })]);
       })) : h("div", { class: "story" }, [
         edu ? null : h("div", { class: "story__block" }, [h("span", { class: "story__k", text: "The problem" }), h("span", { class: "story__v", text: r.problem })]),
         h("div", { class: "story__block" }, [h("span", { class: "story__k", text: "What I did" }), h("span", { class: "story__v", text: r.did })]),

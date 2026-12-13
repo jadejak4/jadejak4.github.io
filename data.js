@@ -209,7 +209,7 @@ window.SITE = {
       dates: "Aug 2026 – May 2028", place: "Philadelphia, PA",
       facts: [
         { k: "GPA", v: "3.67 / 4.0" },
-        { k: "Relevant coursework", v: "Embedded Systems, Statistics for Data Science, System-on-Chip Architecture" }
+        { k: "Relevant coursework", v: ["Embedded Systems", "Statistics for Data Science", "System-on-Chip Architecture"] }
       ],
       bullets: [], stack: [],
       flow: ["Tilt sensor", "Angle filter", "Balance control", "Motor drivers", "Robot"],
