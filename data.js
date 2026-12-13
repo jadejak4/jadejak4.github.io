@@ -160,16 +160,19 @@ window.SITE = {
       id: "fm", lane: "work", kind: "lead", start: 2020.1, end: 2022.62,
       short: "Formula Manipal", org: "Formula Manipal", role: "Electronics & Controls Head (2021–22) · Electronics Engineer (2020–22)",
       dates: "Feb 2020 – Aug 2022", place: "Manipal, India",
-      problem: "A race car needs reliable electronics and live data to compete internationally.",
-      did: "Led the 11-person team that built the car’s electronics.",
-      impact: "Competed at Formula Student Germany 2022. Awards include the Ather Energy Software Award (Vehicle Tech) and the Engineering Design Event at Formula Bharat E 2021.",
+      /* listFirst: the project list sits above the story box. */
+      listFirst: true,
+      bulletsLabel: "My projects · led an 11-person electronics team",
       bullets: [
-        "CAN data acquisition from scratch: round-robin nodes, live telemetry",
-        "Wiring harness (CBR 600 RR engine, MoTeC M400 ECU), safety and shutdown circuits",
-        "Two-layer power and breakout PCBs in Eagle",
-        "Trained juniors; coordinated manufacturing with mechanical teams"
+        "CAN data-acquisition system, built from scratch with round-robin scheduling",
+        "Telemetry over XBee radios, with a GUI to display the live data",
+        "Wiring harness, designed and built to fit the car and its engine control unit",
+        "PCBs for power management and the shutdown system: design, prototype, manufacture"
       ],
-      stack: ["STM32", "CAN", "Zynq-7000", "MoTeC M400", "Eagle PCB"],
+      facts: [
+        { k: "Why it mattered", v: "Competed at Formula Student Germany 2022. Awards include the Ather Energy Software Award (Vehicle Tech) and the Engineering Design Event at Formula Bharat E 2021." }
+      ],
+      stack: ["STM32", "CAN", "XBee", "Zynq-7000", "MoTeC M400", "Eagle PCB"],
       flow: ["Car sensors", "Sensor nodes", "Car network (CAN)", "Data logger", "Live dashboard"],
       mine: [1, 2, 3, 4],
       photo: { src: null, art: "car", caption: "Car data network (illustration)" },
@@ -205,7 +208,8 @@ window.SITE = {
       short: "Penn · MSE EE", org: "University of Pennsylvania", role: "MSE, Electrical Engineering",
       dates: "Aug 2026 – May 2028", place: "Philadelphia, PA",
       facts: [
-        { k: "Relevant coursework", v: "Embedded Systems, Statistics for Machine Learning, System-on-Chip Architecture" }
+        { k: "GPA", v: "3.67 / 4.0" },
+        { k: "Relevant coursework", v: "Embedded Systems, Statistics for Data Science, System-on-Chip Architecture" }
       ],
       bullets: [], stack: [],
       flow: ["Tilt sensor", "Angle filter", "Balance control", "Motor drivers", "Robot"],
@@ -222,7 +226,7 @@ window.SITE = {
     },
     {
       id: "manipal", lane: "edu", start: 2019.5, end: 2023.5,
-      short: "Manipal · BS ECE", org: "Manipal Institute of Technology", role: "BS, Electronics & Communication Engineering · Minor, Embedded Systems",
+      short: "Manipal · B.Tech ECE", org: "Manipal Institute of Technology", role: "B.Tech, Electronics & Communication Engineering · Minor, Embedded Systems",
       dates: "Jul 2019 – Jul 2023", place: "Manipal, India",
       facts: [
         { k: "GPA", v: "3.85 / 4.0" },

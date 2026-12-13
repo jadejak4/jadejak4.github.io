@@ -38,6 +38,7 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
 - Highlight-reel hint uses sessionStorage `kj-hint`.
 - "How it works" flow diagrams are archived: `showFlow: false` in `data.js` hides them on every role; the `flow`/`mine` data is kept.
 - Each role in `data.js` has: id, dates (decimal start/end), problem/did/why text, bullets, chips, flow, art key or media, optional proofs, optional gallery (shown in the panel's right column instead of the illustration), `rec`.
+- Krishna's latest resume (facts: GPA, degree, coursework, dates) is `~/Desktop/MS_Job_Hunt/Resume_Krishnapal_Jadeja.pdf`; keep site copy consistent with it. Krishna prefers plain project lists over templated Problem / What I did blocks (Formula Manipal uses `listFirst` + `bulletsLabel`).
 - Recruiters have under 10 seconds: keep panel copy short and do not repeat a fact across story, bullets and chips. A role with `steps: true` (GalaxEye) shows its photos as a top-to-bottom sequence with arrows.
 - Gallery items: `{ src | video, tag, caption, credit, url?, wide?, ratio?, pos? }`. `video` = a short mp4 that autoplays muted and loops like a GIF (Penn/Neurality). `ratio` sets the tile aspect, `pos` the crop focus. A role's `link: { label, url }` adds a link under the panel (Penn: Google Drive robot videos).
 - `rec` = `{ quote, name, title, profile, url }`, rendered as the "What my manager said" card. Filled for Astrome (Mohith K Parihar) and Tohands (Sharanjeet Singh Mago), excerpted from Krishna's LinkedIn recommendations. GalaxEye has none.
@@ -51,7 +52,7 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
 ## Open items (do not invent answers; ask Krishna)
 1. Resolved: compression is 30x. Update LinkedIn to match if it still says 10x.
 2. Resolved: removed the `[CONFIRM award wording]` tag; Formula Manipal impact keeps the award wording as written.
-3. Penn panel shows coursework only (placeholder removed). Add the GPA to its `facts` once Krishna gives the number.
+3. Resolved: Penn panel shows GPA 3.67 and coursework.
 4. GalaxEye board photo caption: confirm it is the board Krishna wrote firmware for, and the chip (currently says Zynq UltraScale+ payload board; CEO post calls it AvionEye-I).
 5. Resolved: hero tagline is now "Hardware or software? I couldn’t choose. So I write the code where they meet."
 6. Recommendations: Astrome and Tohands excerpts added (Krishna approved by pushing). GalaxEye has none. Still to do: a headshot.
