@@ -324,6 +324,24 @@
     if (navigator.clipboard) navigator.clipboard.writeText(S.email).then(done, function () {});
   });
 
+  /* ---------- cookie gimmick ---------- */
+  var cookies = 0;
+  $("[data-cookie]").addEventListener("click", function () {
+    var btn = this, msg = $("[data-cookie-msg]");
+    var lines = ["Here you go! 🍪", "Another one? Fine. 🍪🍪", "Last one. I’m a grad student. 🍪🍪🍪"];
+    if (cookies < lines.length) {
+      msg.textContent = lines[cookies];
+      var c = h("span", { class: "cookie__fly", "aria-hidden": "true", text: "🍪", style: "--x:" + Math.round(Math.random() * 120 - 60) + "px" });
+      btn.appendChild(c);
+      setTimeout(function () { c.remove(); }, 900);
+    } else {
+      msg.textContent = "";
+      msg.appendChild(document.createTextNode("Out of cookies. "));
+      msg.appendChild(h("a", { href: "mailto:" + S.email, text: "Email me instead?" }));
+    }
+    cookies++;
+  });
+
   /* ---------- theme toggle ---------- */
   var tbtn = $("[data-theme-toggle]");
   function syncToggle() {
