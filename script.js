@@ -195,7 +195,7 @@
 
     if (r.listFirst) main.insertBefore(main.querySelector(".story"), main.querySelector(".chips"));
 
-    var sideKids = [];
+    var sideKids = [], recEl = null;
     /* "How it works" flow diagrams: archived for now. Set showFlow: true in data.js to bring them back. */
     if (S.showFlow && r.flow && r.flow.length) {
       var flow = h("div", { class: "flow", role: "img", "aria-label": "How it works: " + r.flow.join(", then ") });
@@ -252,10 +252,11 @@
       tr.setAttribute("class", "rec__trace"); tr.setAttribute("viewBox", "0 0 300 14"); tr.setAttribute("preserveAspectRatio", "none"); tr.setAttribute("aria-hidden", "true");
       tr.innerHTML = '<path d="M0 12H40V2H70V12H120V2H135V12H180V2H230V12H300"/>';
       rec.appendChild(tr);
-      sideKids.push(rec);
+      recEl = rec; /* sits below both columns, full width */
     }
     var side = h("div", { class: "panel__side" }, sideKids);
     panel.appendChild(main); panel.appendChild(side);
+    if (recEl) panel.appendChild(recEl);
     if (r.proof && r.proof.some(function (p) { return p.embed; })) loadTweets(panel);
   }
 
