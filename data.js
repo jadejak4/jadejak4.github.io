@@ -234,7 +234,8 @@ window.SITE = {
       facts: [
         { k: "GPA", v: "3.85 / 4.0" },
         { k: "Department rank", v: "28 of 235" },
-        { k: "Relevant coursework", v: ["Operating Systems", "Data Structures and Algorithms", "Computer Architecture and Organization"] }
+        { k: "Relevant coursework", v: ["Operating Systems", "Data Structures and Algorithms", "Computer Architecture and Organization", "Real-Time Systems", "Internet of Things"] },
+        { k: "Bachelor’s thesis", v: "IoT integration of EV chargers" }
       ],
       galleryLabel: "Back on campus · click to enlarge",
       gallery: [
