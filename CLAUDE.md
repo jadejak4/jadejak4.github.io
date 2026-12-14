@@ -48,6 +48,7 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
 
 ## Writing rules for site copy
 - First person, plain English, lead with the outcome and the number.
+- No em dashes in any visible site text (Krishna asked). Code comments are fine.
 - Only claim what is public or Krishna has confirmed. Metrics in use: PCIe data writes 8x faster, under 1% data loss, SAR compression over 30x (confirmed), firmware updates 85% smaller across 10,000+ devices, 7,000+ EV chargers online, beam steering every 4 ms within 1 degree.
 - Hardware at GalaxEye is proprietary. Only use images already public (CEO posts, ideaForge page, LinkedIn) and keep the credit and source link on each.
 

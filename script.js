@@ -267,7 +267,7 @@
   var lb = $("[data-lightbox]");
   function openLightbox(g) {
     $("[data-lb-img]").src = g.src; $("[data-lb-img]").alt = g.caption;
-    $("[data-lb-cap]").textContent = g.tag + " — " + g.caption;
+    $("[data-lb-cap]").textContent = g.tag + ": " + g.caption;
     var a = $("[data-lb-src]");
     if (g.url) { a.href = g.url; a.textContent = "Source: " + g.credit + " ↗"; a.hidden = false; } else { a.removeAttribute("href"); a.hidden = true; }
     if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
