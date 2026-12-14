@@ -129,8 +129,9 @@ h1, h2, h3 { margin: 0; line-height: 1.05; }
 .hero__trace path { fill: none; stroke: var(--trace); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: .55; stroke-dasharray: 4000; stroke-dashoffset: 4000; animation: draw 2.4s .4s ease-out forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 
-.open { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); }
-.open__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--live); }
+.open { margin: 0; align-self: flex-start; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1.5px solid var(--live); border-radius: var(--radius); background: color-mix(in srgb, var(--live) 12%, transparent); font-size: 14px; font-weight: 700; color: var(--text); }
+.open__dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--live); animation: pulse 2s ease-out infinite; }
+@keyframes pulse { from { box-shadow: 0 0 0 0 var(--live); } 70%, to { box-shadow: 0 0 0 8px transparent; } }
 .secret { flex: 0 1 340px; border: 1px dashed var(--line-strong); background: var(--panel); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
 .secret__btn { position: relative; justify-content: center; }
 .secret__body { display: flex; flex-direction: column; gap: 12px; animation: fadein .3s ease-out; }
