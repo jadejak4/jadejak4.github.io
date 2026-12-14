@@ -78,7 +78,7 @@ window.SITE = {
       short: "Tohands", org: "Tohands", role: "Embedded Systems Engineer",
       dates: "Oct 2025 – Jul 2026", place: "India",
       facts: [
-        { k: "The product", v: "A smart calculator and app for India’s small and medium retailers: billing, inventory, dues and online payments in one place." }
+        { k: "The product", v: "A smart calculator and app for India’s small and medium-scale retailers: billing, inventory, dues and online payments in one place." }
       ],
       bulletsLabel: "What I did",
       bullets: [
