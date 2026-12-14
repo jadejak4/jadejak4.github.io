@@ -263,9 +263,9 @@ window.SITE = {
       photo: { src: null, art: "pipeline", caption: "Pipeline" }
     },
     {
-      tag: "Formula Manipal", name: "Race-car telemetry system",
-      desc: "I brought this up from scratch for our Formula Student car: sensor nodes on a CAN network with round-robin scheduling, a logger and the first trackside dashboard.",
-      tech: "STM32 · CAN · Zynq-7000",
+      tag: "Formula Manipal", name: "Race-car data acquisition and telemetry system",
+      desc: "I brought this up from scratch for our Formula Student car: data acquisition from sensor nodes on a CAN network with round-robin scheduling, a logger, and telemetry over XBee to the first trackside dashboard.",
+      tech: "STM32 · CAN · XBee · Zynq-7000",
       link: "https://github.com/jadejak4/Work_at_Formula_Manipal/tree/main",
       /* A project with `shots` gets a full-width card with these side by side (same fields as gallery items). */
       shots: [
