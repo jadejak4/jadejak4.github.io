@@ -14,6 +14,12 @@ window.SITE = {
   initials: "KJ",
   title: "Embedded Firmware Engineer",
   tagline: "Hardware or software? I couldn’t choose. So I write the code where they meet.",
+  open: "Open to Summer 2027 internships and Fall 2027 co-ops",
+  /* "Currently working on", hidden behind the don't-tell-anyone button in the hero. */
+  now: [
+    { k: "Neurality", v: "Analysing different models and making the robot more stable." },
+    { k: "Dedup + compression pipeline", v: "Pushing it past 500 Mbps. Our best so far is 450 Mbps; the goal from day one was to get closer to gigabit Ethernet." }
+  ],
   email: "jadejak4@gmail.com",
   linkedin: "https://www.linkedin.com/in/jadejak4dotc",
   github: "https://github.com/jadejak4",

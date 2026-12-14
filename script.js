@@ -32,6 +32,7 @@
   /* ---------- static fields ---------- */
   $("[data-name]").textContent = S.name;
   $("[data-tagline]").textContent = S.tagline;
+  $("[data-open]").textContent = S.open;
   $$("[data-email]").forEach(function (el) { el.textContent = S.email; });
   $$("[data-email-link]").forEach(function (el) { el.href = "mailto:" + S.email; });
   $$("[data-linkedin]").forEach(function (el) { el.href = S.linkedin; el.target = "_blank"; el.rel = "noopener"; });
@@ -331,6 +332,23 @@
     function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); }
     if (navigator.clipboard) navigator.clipboard.writeText(S.email).then(done, function () {});
   });
+
+  /* ---------- "don't tell anyone": what I'm working on ---------- */
+  (function () {
+    var btn = $("[data-secret]"), box = $("[data-now]");
+    S.now.forEach(function (n) { box.appendChild(h("p", { class: "secret__item" }, [h("b", { text: n.k }), n.v])); });
+    box.appendChild(h("p", { class: "secret__foot mono", text: "Don’t tell anyone. 🤫" }));
+    btn.addEventListener("click", function () {
+      var show = box.hidden;
+      box.hidden = !show;
+      btn.setAttribute("aria-expanded", String(show));
+      btn.textContent = show ? "Hide the secret" : "Psst… want to know? 🤫";
+      if (!show) return;
+      var f = h("span", { class: "cookie__fly", "aria-hidden": "true", text: "🤫", style: "--x:" + Math.round(Math.random() * 120 - 60) + "px" });
+      btn.appendChild(f);
+      f.addEventListener("animationend", function () { f.remove(); });
+    });
+  })();
 
   /* ---------- cookie gimmick ---------- */
   var cookies = 0;

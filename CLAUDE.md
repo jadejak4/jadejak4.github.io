@@ -3,7 +3,7 @@
 Static portfolio for recruiters. No build step. Live at https://jadejak4.github.io (GitHub Pages, deploys from `main`, root). Every push to `main` goes live in about a minute.
 
 ## Goal and design rules
-- Audience: recruiters and hiring managers. A non-technical reader should understand it in 15 seconds: name and role, timeline, highlight reel. The hero availability card (availability, location, hardware, software) was removed on purpose.
+- Audience: recruiters and hiring managers. A non-technical reader should understand it in 15 seconds: name and role, timeline, highlight reel. The hero availability card (availability, location, hardware, software) was removed on purpose. In its place: the availability line under the tagline (`open` in data.js) and a dashed "currently working on" card that reveals `now` behind a "don't tell anyone" button (Krishna liked the cookie gimmick).
 - Aesthetic: a "logic analyzer" look (timeline lanes, cursor, traces), with plain-English labels so non-engineers follow it.
 - Every work role explains Problem / What I did / Why it mattered (business impact, not only tech). Education panels have no problem block and no technical detail; a role with `facts` (Manipal: GPA, rank, coursework) shows those in place of the story.
 - Keep it simple. Do not add frameworks, bundlers or dependencies.
