@@ -161,7 +161,7 @@ window.SITE = {
     },
     {
       id: "fm", lane: "work", kind: "lead", start: 2020.1, end: 2022.62,
-      short: "Formula Manipal", org: "Formula Manipal", role: "Electronics & Controls Head (2021–22) · Electronics Engineer (2020–22)",
+      short: "Formula Student", org: "Formula Manipal", role: "Electronics & Controls Head (2021–22) · Electronics Engineer (2020–22)",
       dates: "Feb 2020 – Aug 2022", place: "Manipal, India",
       /* listFirst: the project list sits above the story box. */
       listFirst: true,
