@@ -69,7 +69,7 @@ window.ART = {
   /* ESE 5320 — dedup / compression pipeline across ARM and FPGA */
   pipeline: '<svg viewBox="0 0 400 200" class="art" role="img" aria-label="Illustration: data pipeline of chunking, hashing, deduplication and compression across ARM cores and an FPGA">' +
     '<g class="l"><path d="M20 40H380M20 150H380" class="ad"/></g>' +
-    [["Chunk",40,58],["Hash",120,58],["Dedup",200,58],["LZW",280,128]].map(function(b){return '<g><rect class="'+(b[0]==="Hash"||b[0]==="Dedup"?"a afillsoft":"l f")+'" x="'+b[1]+'" y="'+b[2]+'" width="66" height="36" rx="3"/><text x="'+(b[1]+33)+'" y="'+(b[2]+23)+'" text-anchor="middle">'+b[0]+'</text></g>';}).join('') +
+    [["Chunk",40,58],["Hash",120,58],["Dedup",200,58],["LZW",280,128]].map(function(b){return '<g><rect class="'+(b[0]!=="LZW"?"a afillsoft":"l f")+'" x="'+b[1]+'" y="'+b[2]+'" width="66" height="36" rx="3"/><text x="'+(b[1]+33)+'" y="'+(b[2]+23)+'" text-anchor="middle">'+b[0]+'</text></g>';}).join('') +
     '<path class="t" d="M106 76h14M186 76h14M266 76h12v52h2M346 146h30"/><path class="t" d="M20 76h20"/>' +
     '<text x="24" y="32" class="lbl">ARM cores</text><text x="24" y="172" class="lbl">FPGA</text></svg>',
 

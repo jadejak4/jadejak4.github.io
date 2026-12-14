@@ -257,8 +257,8 @@ window.SITE = {
     },
     {
       tag: "Penn · ESE 5320", name: "ARM + FPGA compression pipeline",
-      desc: "Sped up a deduplication and compression pipeline across ARM cores and an FPGA. I built the SIMD hashing, the dedup hash table and a custom thread pool.",
-      tech: "FastCDC · NEON SHA · LZW · FPGA",
+      desc: "Sped up a deduplication and compression pipeline across ARM cores and an FPGA. I wrote FastCDC chunking from scratch, SHA hashing with ARM NEON, the dedup table and the thread pool.",
+      tech: "FastCDC · NEON SHA · LZW · FPGA · thread pool",
       link: null,
       photo: { src: null, art: "pipeline", caption: "Pipeline" }
     },
