@@ -231,7 +231,7 @@ window.SITE = {
     },
     {
       id: "manipal", lane: "edu", start: 2019.5, end: 2023.5,
-      short: "Manipal · B.Tech ECE", org: "Manipal Institute of Technology", role: "B.Tech, Electronics & Communication Engineering · Minor, Embedded Systems",
+      short: "Manipal · B.Tech/BS ECE", org: "Manipal Institute of Technology", role: "B.Tech, Electronics & Communication Engineering · Minor, Embedded Systems",
       dates: "Jul 2019 – Jul 2023", place: "Manipal, India",
       facts: [
         { k: "GPA", v: "3.85 / 4.0" },
