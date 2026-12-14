@@ -30,6 +30,7 @@ Static portfolio for recruiters. No build step. Live at https://jadejak4.github.
 ## Conventions
 - Page order: hero, career timeline + role panel, highlight reel, projects, skills, contact, sign-off (Feynman quote + cookie button). On load **no role is selected** (no panel, no cursor). A bar click, highlight card click or `#role-<id>` deep link opens a role.
 - Role panel is two columns: story on the left; gallery (or illustration), proofs, link and rec card on the right.
+- An education panel with several gallery photos (Penn) stacks: facts strip on top, photos in one row below (`panel--stack`, desktop only). Two columns left a large gap.
 - Lane colours: education pink, work teal, leadership purple, with a legend above the timeline. Visitors did not realise bars were clickable and text instructions did not help, so do not rely on copy: bars look like raised keys, an animated pointer taps the GalaxEye bar until a role opens, and phone rows have an arrow button.
 - Timeline bars are placed by decimal year (axis 2019.5 to 2028.5), two lanes: Education / Work & leadership. Leadership roles (Formula Manipal, TA) sit in the work lane with `kind: "lead"` (purple bar). Bars in one lane must not overlap. Cereble was removed on purpose. Bars have min-width 68px, so keep short labels (e.g. "TA", not "Teaching Assistant").
 - At 760px and below, the timeline becomes a vertical list. Check phone width after any timeline change.

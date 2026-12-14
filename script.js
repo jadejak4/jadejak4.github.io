@@ -173,6 +173,8 @@
     var edu = r.lane === "edu";
     var panel = $("[data-panel]");
     panel.innerHTML = "";
+    /* Education with several photos: facts strip on top, photos in one row below (two columns left a gap). */
+    panel.classList.toggle("panel--stack", edu && !!r.gallery && r.gallery.length > 1);
     panel.style.animation = "none"; void panel.offsetWidth; panel.style.animation = "";
 
     var main = h("div", { class: "panel__main" }, [

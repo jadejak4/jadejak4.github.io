@@ -375,6 +375,14 @@ blockquote.proof-embed { margin: 0; padding: 14px; border: 1px dashed var(--line
 .cookie__msg { margin: 0; min-height: 20px; color: var(--muted); }
 
 /* ---------- Responsive ---------- */
+@media (min-width: 761px) {
+  .panel.panel--stack { grid-template-columns: minmax(0, 1fr); }
+  .panel--stack > .panel__main { border-right: 0; border-bottom: 1px solid var(--line); }
+  .panel--stack .story { flex-direction: row; flex-wrap: wrap; gap: 14px 72px; }
+  .panel--stack .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .panel--stack .shot--wide { grid-column: auto; }
+  .panel--stack .shot--wide .shot__img { aspect-ratio: 4 / 3 !important; } /* beats the inline per-item ratio */
+}
 @media (max-width: 760px) {
   body { font-size: 16px; }
   .brand__name { display: none; }
