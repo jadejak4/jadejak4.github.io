@@ -32,10 +32,6 @@
   /* ---------- static fields ---------- */
   $("[data-name]").textContent = S.name;
   $("[data-tagline]").textContent = S.tagline;
-  $("[data-status]").textContent = S.status;
-  $("[data-location]").textContent = S.location;
-  $("[data-hardware]").textContent = S.hardware;
-  $("[data-software]").textContent = S.software;
   $$("[data-email]").forEach(function (el) { el.textContent = S.email; });
   $$("[data-email-link]").forEach(function (el) { el.href = "mailto:" + S.email; });
   $$("[data-linkedin]").forEach(function (el) { el.href = S.linkedin; el.target = "_blank"; el.rel = "noopener"; });

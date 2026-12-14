@@ -3,14 +3,14 @@
 Static portfolio for recruiters. No build step. Live at https://jadejak4.github.io (GitHub Pages, deploys from `main`, root). Every push to `main` goes live in about a minute.
 
 ## Goal and design rules
-- Audience: recruiters and hiring managers. A non-technical reader should understand it in 15 seconds: name and role, availability, timeline, highlight reel.
+- Audience: recruiters and hiring managers. A non-technical reader should understand it in 15 seconds: name and role, timeline, highlight reel. The hero availability card (availability, location, hardware, software) was removed on purpose.
 - Aesthetic: a "logic analyzer" look (timeline lanes, cursor, traces), with plain-English labels so non-engineers follow it.
 - Every work role explains Problem / What I did / Why it mattered (business impact, not only tech). Education panels have no problem block and no technical detail; a role with `facts` (Manipal: GPA, rank, coursework) shows those in place of the story.
 - Keep it simple. Do not add frameworks, bundlers or dependencies.
 
 ## File map
 - `index.html`: page skeleton only (nav, hero, timeline + role panel, highlight reel, projects, skills, contact, lightbox).
-- `data.js`: **single source of truth for content** (`window.SITE`: name, tagline, status, email, links, stats, roles, projects, skills). Most edits happen here.
+- `data.js`: **single source of truth for content** (`window.SITE`: name, tagline, email, links, stats, roles, projects, skills). Most edits happen here.
 - `script.js`: renders everything from `data.js` (hero trace, stat cards, timeline bars, role panel, gallery lightbox, theme toggle, deep links).
 - `art.js`: inline SVG illustration library (`window.ART`: sar, array, charger, battery, car, robot, pcb, pipeline, dash, target). Themed via CSS classes `.l .t .a .f .afill`.
 - `styles.css`: theme variables and all layout. Dark default, light via `data-theme`.
