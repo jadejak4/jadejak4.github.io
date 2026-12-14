@@ -61,6 +61,12 @@
     var hint = $(".stat__hint"); if (hint) hint.remove();
     try { sessionStorage.setItem("kj-hint", "1"); } catch (e) {}
   }
+  /* Animated pointer that shows something is clickable; removed once any role opens. */
+  function tapPointer(style) {
+    var tap = h("span", { class: "tap", "aria-hidden": "true", style: style || "" });
+    tap.innerHTML = '<i></i><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 2v17l4.6-4.2 3 7 3.6-1.6-3-6.8H17z"/></svg>';
+    return tap;
+  }
   S.stats.forEach(function (s, i) {
     var role = byId(s.role);
     statsEl.appendChild(h("button", { class: "stat", type: "button", "aria-label": s.killer.replace(/\*/g, "") + ". " + s.why + " Read the story.", onclick: function () { dismissHint(); select(s.role, true, true); } }, [
@@ -69,7 +75,8 @@
       /* Text between *stars* is the key figure, shown in the accent colour. */
       h("span", { class: "stat__killer" }, s.killer.split("*").map(function (t, n) { return n % 2 ? h("b", { class: "stat__num", text: t }) : t; })),
       h("span", { class: "stat__why", text: s.why }),
-      h("span", { class: "stat__more" }, ["Read the story ", h("b", { text: "→" })])
+      h("span", { class: "stat__more" }, ["Read the story ", h("b", { text: "→" })]),
+      i === 0 ? tapPointer() : null /* one is enough; three would be noise */
     ]));
   });
   /* Pop the hint in when the reel scrolls into view. */
@@ -99,9 +106,7 @@
     lanesEl.appendChild(lane);
     if (L.key === "work") {
       /* A mouse pointer tapping the GalaxEye bar, until any role opens. Shows "clickable" without a sentence to read. */
-      var tap = h("span", { class: "tap", "aria-hidden": "true", style: "left:" + pct(byId("galaxeye").end) });
-      tap.innerHTML = '<i></i><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 2v17l4.6-4.2 3 7 3.6-1.6-3-6.8H17z"/></svg>';
-      lane.appendChild(tap);
+      lane.appendChild(tapPointer("left:" + pct(byId("galaxeye").end)));
     }
   });
 
@@ -285,7 +290,7 @@
   /* ---------- selection ---------- */
   function select(id, scroll, flash) {
     var r = byId(id); if (!r) return;
-    var tapEl = $(".tap"); if (tapEl) tapEl.remove();
+    $$(".tap").forEach(function (t) { t.remove(); });
     $$("[data-role]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-role") === id ? "true" : "false"); });
     var cur = $("[data-cursor]");
     cur.hidden = false; $("[data-panel]").hidden = false;
